@@ -19,7 +19,15 @@ export async function Testimonials({ locale }: { locale: string }) {
     getPageBlock('home', 'testimonials', locale),
   ]);
 
-  const items = preferLocale((data ?? []) as Testimonial[], locale).slice(0, 8);
+  // `testimonials` has no unique constraint (an author may legitimately leave
+  // more than one review), so a re-run of the seed could duplicate rows.
+  // 20260710040000 cleaned the existing ones; this keeps the section honest.
+  const items = preferLocale((data ?? []) as Testimonial[], locale)
+    .filter(
+      (item, i, arr) =>
+        arr.findIndex((o) => o.name === item.name && o.comment === item.comment) === i
+    )
+    .slice(0, 8);
   const eyebrow = blockField(block?.eyebrow, t('title'));
   const title = blockField(block?.title, t('title'));
   const subtitle = blockField(block?.subtitle, t('subtitle'));
