@@ -16,7 +16,12 @@ export async function Faq({ locale }: { locale: string }) {
     getPageBlock('home', 'faq', locale),
   ]);
 
-  const items = (data ?? []) as FaqRow[];
+  // `faq` had no unique constraint until 20260710020000, so the table could
+  // hold the same question twice and this section rendered it twice. Keep the
+  // guard even with the index in place — /services dedupes the same way.
+  const items = ((data ?? []) as FaqRow[]).filter(
+    (item, i, arr) => arr.findIndex((other) => other.question === item.question) === i
+  );
   const eyebrow = blockField(block?.eyebrow, t('title'));
   const title = blockField(block?.title, t('title'));
   const subtitle = blockField(block?.subtitle, t('subtitle'));
