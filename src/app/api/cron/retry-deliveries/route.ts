@@ -6,7 +6,8 @@ export const dynamic = 'force-dynamic';
 
 /**
  * Retries integration deliveries whose backoff has elapsed. Triggered by the
- * Vercel cron in vercel.json.
+ * Vercel cron in vercel.json (daily on Hobby; the first send already happened
+ * inline via after(), so this only mops up transient failures).
  *
  * Auth: Vercel cron sends `Authorization: Bearer $CRON_SECRET`. We reject
  * anything else so the endpoint can't be run by the public. When CRON_SECRET is
