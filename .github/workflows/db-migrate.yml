@@ -14,9 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pinned, not `latest`. `latest` resolves the newest release through the
+      # GitHub API on every run; on 2026-06-10 that call hit "rate limit
+      # exceeded", the step failed, and `supabase db push` never ran — so the
+      # Arabic locale migration silently never reached production.
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.109.1
 
       - name: Link to Supabase project
         env:
