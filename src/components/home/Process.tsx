@@ -48,7 +48,7 @@ export async function Process({ locale }: { locale: string }) {
                 <div className="relative aspect-[4/5]">
                   <Image
                     src={sideImage}
-                    alt="Patient consultation at MyHaar"
+                    alt={t('imageAlt')}
                     fill
                     sizes="(min-width: 1024px) 420px, 100vw"
                     className="object-cover"
@@ -57,10 +57,10 @@ export async function Process({ locale }: { locale: string }) {
                 </div>
                 <div className="absolute bottom-5 left-5 right-5 rounded-2xl bg-white/95 px-5 py-4 backdrop-blur">
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-                    A clear path
+                    {t('eyebrow')}
                   </p>
                   <p className="mt-1 text-sm font-semibold text-[var(--color-primary-darker)]">
-                    Four steps from consultation to confidence
+                    {t('heading')}
                   </p>
                 </div>
               </div>

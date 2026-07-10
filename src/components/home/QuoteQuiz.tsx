@@ -21,11 +21,30 @@ const TIMELINE_OPTIONS = [
   { value: 'flexible', key: 'flexible' },
 ];
 
-const COUNTRIES = [
-  'Netherlands', 'Belgium', 'Germany', 'France', 'United Kingdom',
-  'Sweden', 'Norway', 'Denmark', 'Finland', 'Spain', 'Italy',
-  'Austria', 'Switzerland', 'Ireland', 'Luxembourg', 'Portugal',
-  'United States', 'Canada', 'UAE', 'Saudi Arabia', 'Türkiye', 'Other',
+// `value` is submitted to /api/contact and stored; only the label is localized.
+const COUNTRIES: { value: string; key: string }[] = [
+  { value: 'Netherlands', key: 'netherlands' },
+  { value: 'Belgium', key: 'belgium' },
+  { value: 'Germany', key: 'germany' },
+  { value: 'France', key: 'france' },
+  { value: 'United Kingdom', key: 'unitedKingdom' },
+  { value: 'Sweden', key: 'sweden' },
+  { value: 'Norway', key: 'norway' },
+  { value: 'Denmark', key: 'denmark' },
+  { value: 'Finland', key: 'finland' },
+  { value: 'Spain', key: 'spain' },
+  { value: 'Italy', key: 'italy' },
+  { value: 'Austria', key: 'austria' },
+  { value: 'Switzerland', key: 'switzerland' },
+  { value: 'Ireland', key: 'ireland' },
+  { value: 'Luxembourg', key: 'luxembourg' },
+  { value: 'Portugal', key: 'portugal' },
+  { value: 'United States', key: 'unitedStates' },
+  { value: 'Canada', key: 'canada' },
+  { value: 'UAE', key: 'uae' },
+  { value: 'Saudi Arabia', key: 'saudiArabia' },
+  { value: 'Türkiye', key: 'turkiye' },
+  { value: 'Other', key: 'other' },
 ];
 
 export function QuoteQuiz({ whatsapp }: { whatsapp?: string }) {
@@ -190,7 +209,9 @@ export function QuoteQuiz({ whatsapp }: { whatsapp?: string }) {
                 >
                   <option value="">{t('fields.countryPlaceholder')}</option>
                   {COUNTRIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                    <option key={c.key} value={c.value}>
+                      {t(`countries.${c.key}`)}
+                    </option>
                   ))}
                 </select>
               </label>

@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getPageSeo } from '@/lib/settings';
+import { preferLocale } from '@/lib/locale-rows';
 import { PageHero } from '@/components/layout/PageHero';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { TechniqueComparison } from '@/components/home/TechniqueComparison';
@@ -17,9 +18,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const seo = await getPageSeo('services', locale);
+  const [seo, tPage] = await Promise.all([
+    getPageSeo('services', locale),
+    getTranslations({ locale, namespace: 'ServicesPage' }),
+  ]);
   return {
-    title: seo?.title || 'Services',
+    title: seo?.title || tPage('metaTitle'),
     description: seo?.description ?? undefined,
     keywords: seo?.keywords ?? undefined,
   };
@@ -30,10 +34,12 @@ export default async function ServicesIndexPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('Services');
   const tNav = await getTranslations('Navigation');
+  const tPage = await getTranslations('ServicesPage');
 
   const supabase = await createClient();
-  // Fetch both locale and EN rows; we'll keep one per slug, preferring the
-  // current locale, falling back to EN. Same for FAQ.
+  // Fetch both locale and EN rows; preferLocale() keeps one set, preferring the
+  // current locale and falling back to EN. Limits are applied after that filter
+  // — limiting in the query would truncate the mixed set.
   const [{ data: serviceData }, { data: faqData }] = await Promise.all([
     supabase
       .from('services')
@@ -46,23 +52,13 @@ export default async function ServicesIndexPage({ params }: Props) {
       .select('*')
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
-      .order('order_index', { ascending: true })
-      .limit(12),
+      .order('order_index', { ascending: true }),
   ]);
 
-  // Dedupe: prefer the current-locale row when both exist for the same slug.
-  const allServices = (serviceData ?? []) as Service[];
-  const byPreferredLocale = new Map<string, Service>();
-  for (const s of allServices) {
-    const existing = byPreferredLocale.get(s.slug);
-    if (!existing || s.locale === locale) byPreferredLocale.set(s.slug, s);
-  }
-  const services = Array.from(byPreferredLocale.values()).slice(0, 6);
-  const faqs = ((faqData ?? []) as Faq[]).filter(
-    // FAQ has no unique slug — dedupe by question text.
-    (item, i, arr) =>
-      arr.findIndex((other) => other.question === item.question) === i
-  );
+  const services = preferLocale((serviceData ?? []) as Service[], locale).slice(0, 6);
+  const faqs = preferLocale((faqData ?? []) as Faq[], locale)
+    .filter((item, i, arr) => arr.findIndex((o) => o.question === item.question) === i)
+    .slice(0, 12);
 
   return (
     <main>
@@ -77,21 +73,14 @@ export default async function ServicesIndexPage({ params }: Props) {
         <div className="container-page">
           <RevealOnScroll className="mx-auto max-w-3xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-primary)]">
-              The MyHaar treatment menu
+              {tPage('eyebrow')}
             </p>
-            <h2 className="heading-display mt-3 text-3xl sm:text-4xl">
-              Six surgeon-led procedures, one transparent standard of care
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-slate-600">
-              Every treatment below is performed personally by our lead surgical team in Den Haag.
-              From full hairline reconstruction to a delicate eyebrow restoration, the same
-              philosophy applies: design first, density without compromise, and follow-up that
-              lasts well beyond the day of surgery.
-            </p>
+            <h2 className="heading-display mt-3 text-3xl sm:text-4xl">{tPage('title')}</h2>
+            <p className="mt-5 text-base leading-relaxed text-slate-600">{tPage('intro')}</p>
           </RevealOnScroll>
 
           {services.length === 0 ? (
-            <p className="mt-16 text-center text-slate-500">No services available.</p>
+            <p className="mt-16 text-center text-slate-500">{tPage('empty')}</p>
           ) : (
             <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s, i) => (
@@ -134,7 +123,7 @@ export default async function ServicesIndexPage({ params }: Props) {
                       )}
                       <div className="mt-7 flex items-center justify-between border-t border-slate-100 pt-5">
                         <span className="text-[10px] font-semibold uppercase tracking-widest text-slate-500">
-                          Free consultation
+                          {tPage('freeConsultation')}
                         </span>
                         <span className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--color-primary-dark)] transition group-hover:translate-x-1">
                           {t('viewService')} →
@@ -160,14 +149,10 @@ export default async function ServicesIndexPage({ params }: Props) {
           <div className="container-page mx-auto max-w-3xl">
             <RevealOnScroll className="text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[var(--color-primary)]">
-                FAQ
+                {tPage('faqEyebrow')}
               </p>
-              <h2 className="heading-display mt-3 text-3xl sm:text-4xl">
-                Frequently asked questions
-              </h2>
-              <p className="mt-4 text-base text-slate-600">
-                A quick browse of the questions our coordinators answer most often. Anything missing? Reach us via WhatsApp or the contact form.
-              </p>
+              <h2 className="heading-display mt-3 text-3xl sm:text-4xl">{tPage('faqTitle')}</h2>
+              <p className="mt-4 text-base text-slate-600">{tPage('faqSubtitle')}</p>
             </RevealOnScroll>
             <div className="mt-12 space-y-3">
               {faqs.map((q) => (

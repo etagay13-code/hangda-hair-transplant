@@ -66,13 +66,17 @@ export async function Hero({ locale }: { locale: string }) {
         ];
 
   const badgeTopLeft: HeroBadge =
-    extra.badgeTopLeft ?? { label: 'Success rate', value: '98%', visible: true };
+    extra.badgeTopLeft ?? { label: t('successRate'), value: '98%', visible: true };
   const badgeBottomRight: HeroBadge =
-    extra.badgeBottomRight ?? { label: 'Written guarantee', value: '18 mo.', visible: true };
+    extra.badgeBottomRight ?? {
+      label: t('writtenGuarantee'),
+      value: t('guaranteeValue'),
+      visible: true,
+    };
   const resultCard: HeroResultCard =
     extra.resultCard ?? {
-      eyebrow: 'Recent result · MyHaar FUE',
-      title: '3,400 grafts · 12 months',
+      eyebrow: t('resultEyebrow'),
+      title: t('resultTitle'),
       visible: true,
     };
 
@@ -158,7 +162,7 @@ export async function Hero({ locale }: { locale: string }) {
                 <div className="relative aspect-[4/5]">
                   <Image
                     src={imageUrl}
-                    alt="Real MyHaar patient result"
+                    alt={t('imageAlt')}
                     fill
                     sizes="(min-width: 1024px) 480px, (min-width: 640px) 400px, 90vw"
                     className="object-cover"
@@ -203,10 +207,10 @@ export async function Hero({ locale }: { locale: string }) {
         <div className="mt-16 flex justify-center sm:mt-20">
           <a
             href="#services"
-            aria-label="Scroll to services"
+            aria-label={t('scrollToServices')}
             className="group flex flex-col items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-500 transition hover:text-[var(--color-primary-darker)]"
           >
-            <span>Explore</span>
+            <span>{t('explore')}</span>
             <span className="grid h-9 w-9 place-items-center rounded-full border border-slate-300 transition group-hover:border-[var(--color-primary)]">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="6 9 12 15 18 9" />

@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { preferLocale } from '@/lib/locale-rows';
 import { PageHero } from '@/components/layout/PageHero';
 import type { Service, Faq, GalleryItem, Testimonial } from '@/types';
 
@@ -36,30 +37,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const DEFAULT_CANDIDATE_YES = [
-  'Stable hair-loss pattern (Norwood 2–6 or female-pattern)',
-  'Sufficient donor density at the back and sides',
-  'Realistic expectations about coverage and timeline',
-  'Good general health (medical clearance during pre-op blood tests)',
-];
-const DEFAULT_CANDIDATE_NO = [
-  'Active autoimmune hair-loss (untreated alopecia areata)',
-  'Uncontrolled diabetes or bleeding disorder',
-  'Severe donor depletion from previous strip surgery',
-  'Body dysmorphia or unrealistic expectations',
-];
-const DEFAULT_INCLUDED = [
-  'Free surgeon consultation and hairline design',
-  'Pre-operative blood tests',
-  'The full procedure with sapphire / Choi instruments',
-  'PRP support session same day',
-  'All post-op medications and kit',
-  'First clinical wash + written recovery briefing',
-  'Multilingual care: Nederlands · English · Türkçe · Deutsch',
-  'Follow-ups at 3, 6, 12, and 18 months',
-  '18-month written growth guarantee',
-];
-
 interface ContentSection {
   title: string;
   body: string;
@@ -89,7 +66,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   setRequestLocale(locale);
 
   const supabase = await createClient();
-  const [{ data: localeService }, t, tNav, tCommon, tCTA] = await Promise.all([
+  const [{ data: localeService }, t, tNav, tCommon, tCTA, tDetail] = await Promise.all([
     supabase
       .from('services')
       .select('*')
@@ -101,6 +78,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     getTranslations('Navigation'),
     getTranslations('Common'),
     getTranslations('CTA'),
+    getTranslations('ServiceDetail'),
   ]);
 
   // If no localized row exists for this slug, fall back to the EN row so
@@ -135,15 +113,13 @@ export default async function ServiceDetailPage({ params }: Props) {
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
       .neq('slug', slug)
-      .order('order_index', { ascending: true })
-      .limit(3),
+      .order('order_index', { ascending: true }),
     supabase
       .from('faq')
       .select('*')
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
-      .order('order_index', { ascending: true })
-      .limit(8),
+      .order('order_index', { ascending: true }),
     // Per-service before/after: prefer cases tagged with this service_slug.
     // If none are tagged we fall back to no gallery section (rather than
     // showing unrelated random results), which the admin can fix by tagging
@@ -154,21 +130,21 @@ export default async function ServiceDetailPage({ params }: Props) {
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
       .eq('service_slug' as never, slug as never)
-      .order('order_index', { ascending: true })
-      .limit(6),
+      .order('order_index', { ascending: true }),
     supabase
       .from('testimonials')
       .select('*')
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
-      .order('is_featured', { ascending: false })
-      .limit(2),
+      .order('is_featured', { ascending: false }),
   ]);
 
-  const related = (relatedData ?? []) as Service[];
-  const faqs = (faqData ?? []) as Faq[];
-  const gallery = (galleryData ?? []) as GalleryItem[];
-  const testimonials = (testimonialData ?? []) as Testimonial[];
+  // Each of these queries returns the localized rows *and* the EN fallback rows.
+  // Drop the fallbacks before slicing, or the list fills up with English.
+  const related = preferLocale((relatedData ?? []) as Service[], locale).slice(0, 3);
+  const faqs = preferLocale((faqData ?? []) as Faq[], locale).slice(0, 8);
+  const gallery = preferLocale((galleryData ?? []) as GalleryItem[], locale).slice(0, 6);
+  const testimonials = preferLocale((testimonialData ?? []) as Testimonial[], locale).slice(0, 2);
 
   // Structured sections (admin-edited) win over the legacy HTML content.
   const svcExtras = service as Service & {
@@ -181,14 +157,18 @@ export default async function ServiceDetailPage({ params }: Props) {
     who_for_subtitle?: string | null;
   };
   const sections = asSectionArray(svcExtras.content_sections);
-  const included = asStringArray(svcExtras.included_items, DEFAULT_INCLUDED);
-  const eligibilityYes = asStringArray(svcExtras.eligibility_yes, DEFAULT_CANDIDATE_YES);
-  const eligibilityNo = asStringArray(svcExtras.eligibility_no, DEFAULT_CANDIDATE_NO);
-  const whoForEyebrow = svcExtras.who_for_eyebrow || 'Are you a candidate?';
-  const whoForTitle = svcExtras.who_for_title || 'Who this procedure is for';
-  const whoForSubtitle =
-    svcExtras.who_for_subtitle ||
-    'We turn down patients when the procedure is not right for them. Honesty over volume is part of our standard of care.';
+  const included = asStringArray(svcExtras.included_items, tDetail.raw('included') as string[]);
+  const eligibilityYes = asStringArray(
+    svcExtras.eligibility_yes,
+    tDetail.raw('candidateYes') as string[]
+  );
+  const eligibilityNo = asStringArray(
+    svcExtras.eligibility_no,
+    tDetail.raw('candidateNo') as string[]
+  );
+  const whoForEyebrow = svcExtras.who_for_eyebrow || tDetail('whoForEyebrow');
+  const whoForTitle = svcExtras.who_for_title || tDetail('whoForTitle');
+  const whoForSubtitle = svcExtras.who_for_subtitle || tDetail('whoForSubtitle');
 
   return (
     <main>
@@ -221,8 +201,8 @@ export default async function ServiceDetailPage({ params }: Props) {
             </div>
             <dl className="mt-12 grid max-w-xl grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 border-t border-[var(--color-primary)]/20 pt-8">
               <SpecCell label={t('duration')} value={service.duration ?? '—'} />
-              <SpecCell label="Anesthesia" value="Local" />
-              <SpecCell label="Guarantee" value="18 mo." />
+              <SpecCell label={t('anesthesia')} value={t('anesthesiaLocal')} />
+              <SpecCell label={tDetail('guarantee')} value={tDetail('guaranteeValue')} />
             </dl>
           </div>
           <div className="lg:col-span-5">
@@ -287,7 +267,7 @@ export default async function ServiceDetailPage({ params }: Props) {
 
               <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">
-                  What is included
+                  {tDetail('includedTitle')}
                 </h3>
                 <ul className="mt-4 space-y-2 text-sm text-slate-700">
                   {included.map((item) => (
@@ -314,12 +294,12 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
             <CriteriaCard
-              title="Likely a good fit"
+              title={tDetail('goodFit')}
               items={eligibilityYes}
               variant="yes"
             />
             <CriteriaCard
-              title="We may decline or refer"
+              title={tDetail('declineOrRefer')}
               items={eligibilityNo}
               variant="no"
             />
@@ -333,10 +313,10 @@ export default async function ServiceDetailPage({ params }: Props) {
             <div className="flex items-end justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-                  Real results
+                  {tDetail('resultsEyebrow')}
                 </p>
                 <h2 className="heading-display mt-3 text-3xl sm:text-4xl">
-                  Recent outcomes
+                  {tDetail('resultsTitle')}
                 </h2>
               </div>
               <Link href="/gallery" className="hidden text-sm font-medium text-[var(--color-primary-dark)] hover:underline sm:inline">
@@ -350,7 +330,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     {g.before_image_url && (
                       <Image
                         src={g.before_image_url}
-                        alt={g.patient_code || 'Result'}
+                        alt={g.patient_code || tDetail('resultAlt')}
                         fill
                         sizes="(min-width: 1024px) 400px, 100vw"
                         className="object-cover"
@@ -359,10 +339,13 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </div>
                   <div className="space-y-1 p-4">
                     <p className="text-sm font-semibold text-[var(--color-primary-darker)]">
-                      {g.technique}{g.grafts ? ` · ${g.grafts.toLocaleString()} grafts` : ''}
+                      {g.technique}
+                      {g.grafts ? ` · ${g.grafts.toLocaleString()} ${tCommon('grafts')}` : ''}
                     </p>
                     {g.months_after && (
-                      <p className="text-xs text-slate-500">{g.months_after} months post-op</p>
+                      <p className="text-xs text-slate-500">
+                        {tDetail('monthsPostOp', { months: g.months_after })}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -376,10 +359,10 @@ export default async function ServiceDetailPage({ params }: Props) {
         <section className="section bg-slate-50">
           <div className="container-page">
             <p className="text-center text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-              Patient voices
+              {tDetail('voicesEyebrow')}
             </p>
             <h2 className="heading-display mt-3 text-center text-3xl sm:text-4xl">
-              What our patients say
+              {tDetail('voicesTitle')}
             </h2>
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
               {testimonials.map((tm) => (
@@ -395,7 +378,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                     </div>
                     {(tm.technique || tm.grafts) && (
                       <p className="text-xs text-slate-500">
-                        {[tm.technique, tm.grafts ? `${tm.grafts.toLocaleString()} grafts` : null]
+                        {[tm.technique, tm.grafts ? `${tm.grafts.toLocaleString()} ${tCommon('grafts')}` : null]
                           .filter(Boolean)
                           .join(' · ')}
                       </p>
@@ -412,10 +395,10 @@ export default async function ServiceDetailPage({ params }: Props) {
         <section className="section bg-white">
           <div className="container-page mx-auto max-w-3xl">
             <p className="text-center text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-              FAQ
+              {tDetail('faqEyebrow')}
             </p>
             <h2 className="heading-display mt-3 text-center text-3xl sm:text-4xl">
-              Common questions
+              {tDetail('faqTitle')}
             </h2>
             <div className="mt-10 space-y-3">
               {faqs.map((q) => (

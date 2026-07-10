@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getPageSeo, getSetting, getSiteSettings } from '@/lib/settings';
+import { preferLocale } from '@/lib/locale-rows';
 import { PageHero } from '@/components/layout/PageHero';
 import { TrustBadges } from '@/components/home/TrustBadges';
 import type { TeamMember, GalleryItem } from '@/types';
@@ -14,69 +15,62 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const seo = await getPageSeo('about', locale);
+  const [seo, tPage] = await Promise.all([
+    getPageSeo('about', locale),
+    getTranslations({ locale, namespace: 'AboutPage' }),
+  ]);
   return {
-    title: seo?.title || 'About',
+    title: seo?.title || tPage('metaTitle'),
     description: seo?.description ?? undefined,
     keywords: seo?.keywords ?? undefined,
   };
 }
 
-const TIMELINE = [
-  { year: '2006', event: 'Foundation. The first MyHaar clinic opens in Den Haag.' },
-  { year: '2011', event: 'Adoption of the FUE technique. Strip surgery is fully discontinued.' },
-  { year: '2014', event: '5,000th patient served across the Netherlands and Europe.' },
-  { year: '2018', event: 'Sapphire FUE and DHI integrated as standard offerings.' },
-  { year: '2020', event: 'IGJ registration confirmed. ISHRS membership granted.' },
-  { year: '2023', event: 'MyHaar FUE combined protocol launched (Sapphire body + DHI front).' },
-  { year: '2025', event: '15,000th patient. Patients served from over 60 countries via the Den Haag clinic.' },
-];
-
-const CERTIFICATIONS = [
-  { name: 'IGJ', desc: 'Registered with the Inspectie Gezondheidszorg en Jeugd (Dutch Health & Youth Inspectorate).' },
-  { name: 'BIG', desc: 'Surgeons hold an active BIG-registration (Wet op de Beroepen in de Individuele Gezondheidszorg).' },
-  { name: 'ISHRS', desc: 'International Society of Hair Restoration Surgery — surgeon member.' },
-  { name: 'ISO 9001:2015', desc: 'Quality management system certification.' },
-];
-
-const EQUIPMENT = [
-  { name: 'Sapphire crystal blades', body: 'Pre-cut sapphire tips in five sizes for channel opening at the exact diameter of your follicular units.' },
-  { name: 'Choi implanter pens', body: 'Korean precision pens in three diameters for DHI implantation at the angle and depth of natural growth.' },
-  { name: 'Magnification microscopes', body: 'Each graft is examined under high-magnification microscopes before implantation.' },
-  { name: 'Temperature-controlled holding', body: 'Graft-holding solution kept at optimal temperature to maximise follicle survival.' },
-];
+interface Milestone {
+  year: string;
+  event: string;
+}
+interface NamedEntry {
+  name: string;
+  desc: string;
+}
 
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   const supabase = await createClient();
-  const [{ data: teamData }, { data: galleryData }, settings, t, tNav, tTeam] = await Promise.all([
-    supabase
-      .from('team_members')
-      .select('*')
-      .or(`locale.eq.${locale},locale.eq.en`)
-      .eq('is_active', true)
-      .order('order_index', { ascending: true }),
-    supabase
-      .from('gallery')
-      .select('*')
-      .or(`locale.eq.${locale},locale.eq.en`)
-      .eq('is_active', true)
-      .order('order_index', { ascending: true })
-      .limit(4),
-    getSiteSettings(locale),
-    getTranslations('About'),
-    getTranslations('Navigation'),
-    getTranslations('Team'),
-  ]);
+  const [{ data: teamData }, { data: galleryData }, settings, t, tNav, tTeam, tPage, tCommon] =
+    await Promise.all([
+      supabase
+        .from('team_members')
+        .select('*')
+        .or(`locale.eq.${locale},locale.eq.en`)
+        .eq('is_active', true)
+        .order('order_index', { ascending: true }),
+      supabase
+        .from('gallery')
+        .select('*')
+        .or(`locale.eq.${locale},locale.eq.en`)
+        .eq('is_active', true)
+        .order('order_index', { ascending: true }),
+      getSiteSettings(locale),
+      getTranslations('About'),
+      getTranslations('Navigation'),
+      getTranslations('Team'),
+      getTranslations('AboutPage'),
+      getTranslations('Common'),
+    ]);
 
-  const team = (teamData ?? []) as TeamMember[];
-  const gallery = (galleryData ?? []) as GalleryItem[];
+  const team = preferLocale((teamData ?? []) as TeamMember[], locale);
+  const gallery = preferLocale((galleryData ?? []) as GalleryItem[], locale).slice(0, 4);
   const patients = getSetting(settings, 'trust_patients_count', '15,000+');
   const countries = getSetting(settings, 'trust_countries_count', '60+');
 
   const values = [1, 2, 3, 4].map((i) => ({ title: t(`value${i}Title`), desc: t(`value${i}Desc`) }));
+  const timeline = tPage.raw('timeline') as Milestone[];
+  const certifications = tPage.raw('certifications') as NamedEntry[];
+  const equipment = tPage.raw('equipment') as NamedEntry[];
 
   return (
     <main>
@@ -104,7 +98,7 @@ export default async function AboutPage({ params }: Props) {
               <div className="relative aspect-[4/5]">
                 <Image
                   src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=900&q=80"
-                  alt="MyHaar Clinic in Den Haag"
+                  alt={tPage('imageAlt')}
                   fill
                   sizes="(min-width: 1024px) 480px, 100vw"
                   className="object-cover"
@@ -112,10 +106,10 @@ export default async function AboutPage({ params }: Props) {
               </div>
             </div>
             <dl className="mt-6 grid grid-cols-2 gap-4">
-              <Stat label="Patients" value={patients} />
-              <Stat label="Countries" value={countries} />
-              <Stat label="Years" value="20+" />
-              <Stat label="Success rate" value="98%" />
+              <Stat label={tPage('stats.patients')} value={patients} />
+              <Stat label={tPage('stats.countries')} value={countries} />
+              <Stat label={tPage('stats.years')} value="20+" />
+              <Stat label={tPage('stats.successRate')} value="98%" />
             </dl>
           </aside>
         </div>
@@ -139,12 +133,12 @@ export default async function AboutPage({ params }: Props) {
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-              Milestones
+              {tPage('milestonesEyebrow')}
             </p>
-            <h2 className="heading-display mt-3 text-2xl sm:text-3xl">Two decades of hair restoration</h2>
+            <h2 className="heading-display mt-3 text-2xl sm:text-3xl">{tPage('milestonesTitle')}</h2>
           </div>
           <ol className="relative mt-12 space-y-8 border-l border-[var(--color-primary)]/30 pl-6 sm:mx-auto sm:max-w-3xl">
-            {TIMELINE.map((m) => (
+            {timeline.map((m) => (
               <li key={m.year} className="relative">
                 <span className="absolute -left-[33px] grid h-6 w-6 place-items-center rounded-full bg-[var(--color-primary)] text-[10px] font-bold text-white">
                   •
@@ -163,14 +157,14 @@ export default async function AboutPage({ params }: Props) {
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-              Standards
+              {tPage('standardsEyebrow')}
             </p>
             <h2 className="heading-display mt-3 text-2xl sm:text-3xl">
-              Accreditations & memberships
+              {tPage('standardsTitle')}
             </h2>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {CERTIFICATIONS.map((c) => (
+            {certifications.map((c) => (
               <div key={c.name} className="rounded-2xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-100">
                 <p className="text-lg font-bold text-[var(--color-primary-darker)]">{c.name}</p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">{c.desc}</p>
@@ -184,20 +178,18 @@ export default async function AboutPage({ params }: Props) {
         <div className="container-page">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-              Technology
+              {tPage('technologyEyebrow')}
             </p>
             <h2 className="heading-display mt-3 text-2xl sm:text-3xl">
-              Equipment we use, every case
+              {tPage('technologyTitle')}
             </h2>
-            <p className="mt-3 text-sm text-slate-600">
-              Quality comes from the team, but technology amplifies it. These are the instruments behind every MyHaar procedure.
-            </p>
+            <p className="mt-3 text-sm text-slate-600">{tPage('technologySubtitle')}</p>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2">
-            {EQUIPMENT.map((e) => (
+            {equipment.map((e) => (
               <div key={e.name} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                 <h3 className="text-base font-semibold text-[var(--color-primary-darker)]">{e.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{e.body}</p>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{e.desc}</p>
               </div>
             ))}
           </div>
@@ -249,9 +241,9 @@ export default async function AboutPage({ params }: Props) {
             <div className="flex items-end justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-                  Real outcomes
+                  {tPage('resultsEyebrow')}
                 </p>
-                <h2 className="heading-display mt-3 text-2xl sm:text-3xl">A few recent results</h2>
+                <h2 className="heading-display mt-3 text-2xl sm:text-3xl">{tPage('resultsTitle')}</h2>
               </div>
               <Link href="/gallery" className="hidden text-sm font-medium text-[var(--color-primary-dark)] hover:underline sm:inline">
                 {tNav('gallery')} →
@@ -264,7 +256,7 @@ export default async function AboutPage({ params }: Props) {
                     {g.before_image_url && (
                       <Image
                         src={g.before_image_url}
-                        alt={g.patient_code || 'Result'}
+                        alt={g.patient_code || tPage('resultAlt')}
                         fill
                         sizes="(min-width: 1024px) 280px, 50vw"
                         className="object-cover"
@@ -273,7 +265,8 @@ export default async function AboutPage({ params }: Props) {
                   </div>
                   <div className="p-3 text-xs">
                     <p className="font-semibold text-[var(--color-primary-darker)]">
-                      {g.technique}{g.grafts ? ` · ${g.grafts.toLocaleString()} grafts` : ''}
+                      {g.technique}
+                      {g.grafts ? ` · ${g.grafts.toLocaleString()} ${tCommon('grafts')}` : ''}
                     </p>
                   </div>
                 </div>

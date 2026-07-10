@@ -18,7 +18,10 @@
     "freeConsultation": "Ücretsiz Konsültasyon",
     "whatsapp": "WhatsApp",
     "call": "Ara",
-    "email": "E-posta"
+    "email": "E-posta",
+    "grafts": "greft",
+    "getDirections": "Yol tarifi al",
+    "whatsappAria": "WhatsApp'tan yazın"
   },
   "Navigation": {
     "home": "Anasayfa",
@@ -30,7 +33,13 @@
     "blog": "Blog",
     "faq": "SSS",
     "contact": "İletişim",
-    "consultation": "Ücretsiz Konsültasyon"
+    "consultation": "Ücretsiz Konsültasyon",
+    "toggleMenu": "Menüyü aç/kapat",
+    "menu": "Menü",
+    "allServices": "Tüm hizmetler",
+    "primaryNav": "Ana menü",
+    "mobileNav": "Mobil menü",
+    "language": "Dil"
   },
   "Hero": {
     "badge": "Premium Saç Restorasyonu",
@@ -43,14 +52,27 @@
       "experience": "Yıl Deneyim",
       "success": "Başarı Oranı",
       "countries": "Hizmet Verilen Ülke"
-    }
+    },
+    "successRate": "Başarı oranı",
+    "writtenGuarantee": "Yazılı garanti",
+    "guaranteeValue": "18 ay",
+    "resultEyebrow": "Son sonuç · MyHaar FUE",
+    "resultTitle": "3.400 greft · 12 ay",
+    "imageAlt": "Gerçek MyHaar hasta sonucu",
+    "scrollToServices": "Hizmetlere kaydır",
+    "explore": "Keşfet"
   },
   "Services": {
     "title": "Hizmetlerimiz",
     "subtitle": "İhtiyaçlarınıza özel kapsamlı saç restorasyonu",
     "viewService": "Hizmeti Gör",
     "priceFrom": "Başlangıç",
-    "duration": "Süre"
+    "duration": "Süre",
+    "sectionLabel": "Hizmet",
+    "anesthesia": "Anestezi",
+    "anesthesiaLocal": "Lokal",
+    "allInclusive": "Otel, transfer ve ömür boyu takip dahil her şey dahil paket",
+    "getQuote": "Teklif alın"
   },
   "WhyUs": {
     "title": "Neden MyHaar",
@@ -75,7 +97,10 @@
     "step3Title": "Operasyon Günü",
     "step3Desc": "Konforlu, profesyonel tedavi",
     "step4Title": "İyileşme & Sonuçlar",
-    "step4Desc": "Saçınız uzarken sürekli destek"
+    "step4Desc": "Saçınız uzarken sürekli destek",
+    "eyebrow": "Net bir yol",
+    "heading": "Konsültasyondan özgüvene dört adım",
+    "imageAlt": "MyHaar'da hasta konsültasyonu"
   },
   "Gallery": {
     "title": "Öncesi & Sonrası",
@@ -83,13 +108,17 @@
     "before": "Öncesi",
     "after": "Sonrası",
     "grafts": "Greft",
-    "monthsAfter": "Ay Sonrası"
+    "monthsAfter": "Ay Sonrası",
+    "filterAll": "Tümü",
+    "empty": "Henüz sonuç yok.",
+    "metaTitle": "Galeri"
   },
   "Testimonials": {
     "title": "Hasta Hikayeleri",
     "subtitle": "Hayatlarını değiştiren insanlardan dinleyin",
     "rating": "Değerlendirme",
-    "verified": "Doğrulanmış Hasta"
+    "verified": "Doğrulanmış Hasta",
+    "grafts": "greft"
   },
   "Team": {
     "title": "Ekibimizle Tanışın",
@@ -118,7 +147,9 @@
     "subtitle": "Saç restorasyonu hakkında bilgiler, ipuçları ve hikayeler",
     "readingTime": "dk okuma",
     "publishedOn": "Yayın tarihi",
-    "by": "yazan"
+    "by": "yazan",
+    "empty": "Henüz yazı yok.",
+    "noContent": "İçerik yok."
   },
   "FAQ": {
     "title": "Sıkça Sorulan Sorular",
@@ -135,7 +166,15 @@
     "addressLabel": "Adres",
     "phoneLabel": "Telefon",
     "emailLabel": "E-posta",
-    "hoursLabel": "Çalışma Saatleri"
+    "hoursLabel": "Çalışma Saatleri",
+    "formTitle": "Ücretsiz konsültasyonunuzu talep edin",
+    "formSubtitle": "Bize birkaç bilgi ve fotoğraf gönderin. Bir tıbbi koordinatör, cerrah değerlendirmesi ve yazılı teklifle 24 saat içinde yanıt verir.",
+    "travelEyebrow": "Seyahat & lojistik",
+    "travelTitle": "Seyahatinizi planlama",
+    "replyWithinLabel": "Yanıt süresi",
+    "replyWithinValue": "24 saat",
+    "languagesLabel": "Konuşulan diller",
+    "freeConsultationLabel": "Ücretsiz konsültasyon"
   },
   "ContactForm": {
     "name": "Ad Soyad",
@@ -165,7 +204,24 @@
     "formTitle": "Ücretsiz konsültasyonunuzu talep edin",
     "formSubtitle": "Tıbbi koordinatörümüz 24 saat içinde cerrah liderliğinde değerlendirme, kişisel plan ve yazılı teklifle döner.",
     "talkNow": "Hemen bizimle konuşun",
-    "whatsappFastest": "WhatsApp · en hızlı"
+    "whatsappFastest": "WhatsApp · en hızlı",
+    "selectStage": "— Evre seçin —",
+    "norwood1": "Norwood 1 — Minimal geri çekilme",
+    "norwood2": "Norwood 2 — Şakaklarda hafif geri çekilme",
+    "norwood3": "Norwood 3 — Geri çekilmiş şakaklar",
+    "norwood4": "Norwood 4 — Tepede görünür seyrelme",
+    "norwood5": "Norwood 5 — İlerlemiş dökülme",
+    "norwood6": "Norwood 6 — Köprü kayboldu",
+    "norwood7": "Norwood 7 — At nalı deseni",
+    "femaleDiffuse": "Kadın tipi yaygın dökülme",
+    "notSure": "Emin değilim — tavsiye edin",
+    "prefWhatsapp": "WhatsApp",
+    "prefPhone": "Telefon",
+    "prefEmail": "E-posta",
+    "ok": "Tamam",
+    "required": "Zorunlu",
+    "invalidEmail": "Geçersiz e-posta",
+    "acceptToContinue": "Devam etmek için kabul edin"
   },
   "Footer": {
     "tagline": "Dünya çapında güvenilen premium saç restorasyonu",
@@ -213,7 +269,8 @@
       { "icon": "globe", "title": "Çok dilli bakım", "desc": "Nederlands · English · Türkçe · Deutsch · العربية — koordinatör süreç boyunca yanınızda." },
       { "icon": "shield-check", "title": "18 ay yazılı garanti", "desc": "Ekilen foliküller tutmazsa, cerrahi ücret almadan yeniden ekiyoruz." },
       { "icon": "calendar-check", "title": "Ömür boyu takip", "desc": "3, 6, 12 ve 18. ayda planlı kontroller — ve sonrasında ömür boyu ulaşılabiliriz." }
-    ]
+    ],
+    "imageAlt": "Den Haag'daki MyHaar kliniği"
   },
   "Recovery": {
     "eyebrow": "İyileşme",
@@ -228,7 +285,8 @@
       { "when": "Ay 3–6", "title": "Yeniden büyüme başlar", "desc": "Yeni büyüme yüzeye çıkar, sonraki aylarda kalınlaşır ve koyulaşır." },
       { "when": "Ay 6–12", "title": "Belirgin değişim", "desc": "Görünür dönüşümün büyük kısmı. Yoğunluk ve kapsam her ay iyileşmeye devam eder." },
       { "when": "Ay 12–18", "title": "Nihai sonuç", "desc": "Nihai yoğunluk ve doku değerlendirilir. 18 aylık yazılı büyüme garantisi bu dönemi kapsar." }
-    ]
+    ],
+    "imageAlt": "MyHaar takip bakımı"
   },
   "Departments": {
     "eyebrow": "Uzman Departmanlar",
@@ -285,6 +343,12 @@
       "description": "Kendi trombositten zengin plazmanızla cerrahi olmayan rejeneratif tedavi — uyuyan folikülleri uyarır, aktif dökülmeyi yavaşlatır, ekim sonrası iyileşmeyi hızlandırır. 45 dakikalık seanslar, sıfır iyileşme süresi.",
       "featureTitle": "Kendi kanınızdan alınır",
       "featureSub": "İlaç yok · sentetik büyüme faktörü yok"
+    },
+    "unit": {
+      "hrs": "saat",
+      "days": "gün",
+      "min": "dk",
+      "plus": "+"
     }
   },
   "QuoteQuiz": {
@@ -336,7 +400,31 @@
     "successTitle": "Planınız hazırlanıyor",
     "successBody": "Teşekkürler! Cerrahi ekibimiz vakanızı 24 saat içinde değerlendirip kişisel bir plan ve fiyat tahminini paylaşacak. Acelesi olanlar için WhatsApp daha hızlı.",
     "successWhatsapp": "WhatsApp'tan hızlandır",
-    "errorMessage": "Bir şeyler ters gitti. Doğrudan info@myhaar.com adresinden bize ulaşabilirsiniz."
+    "errorMessage": "Bir şeyler ters gitti. Doğrudan info@myhaar.com adresinden bize ulaşabilirsiniz.",
+    "countries": {
+      "netherlands": "Hollanda",
+      "belgium": "Belçika",
+      "germany": "Almanya",
+      "france": "Fransa",
+      "unitedKingdom": "Birleşik Krallık",
+      "sweden": "İsveç",
+      "norway": "Norveç",
+      "denmark": "Danimarka",
+      "finland": "Finlandiya",
+      "spain": "İspanya",
+      "italy": "İtalya",
+      "austria": "Avusturya",
+      "switzerland": "İsviçre",
+      "ireland": "İrlanda",
+      "luxembourg": "Lüksemburg",
+      "portugal": "Portekiz",
+      "unitedStates": "Amerika Birleşik Devletleri",
+      "canada": "Kanada",
+      "uae": "BAE",
+      "saudiArabia": "Suudi Arabistan",
+      "turkiye": "Türkiye",
+      "other": "Diğer"
+    }
   },
   "Popup": {
     "lineOne": "SAÇ EKİMİ İÇİN",
@@ -357,6 +445,142 @@
       "guarantee": "18 Aylık Yazılı Garanti"
     },
     "close": "Kapat"
+  },
+  "Techniques": {
+    "eyebrow": "Teknikleri karşılaştırın",
+    "title": "Üç teknik. Tek bakım standardı.",
+    "subtitle": "Saç dökülme paterninize, donör kapasitenize ve yaşam tarzınıza uygun yöntemi seçin. Her paket; işlemi, tüm ilaçları, PRP destek seansını ve Den Haag kliniğimizde ömür boyu takibi kapsar.",
+    "mostPopular": "En popüler",
+    "bestFor": "En uygun",
+    "duration": "Süre",
+    "anesthesia": "Anestezi",
+    "maxGrafts": "Seans başına maks. greft",
+    "quoteLabel": "Teklif",
+    "quoteValue": "Ücretsiz konsültasyon sonrası kişiye özel",
+    "learnMore": "Daha fazla bilgi",
+    "values": {
+      "h6to8": "6–8 saat",
+      "h7to9": "7–9 saat",
+      "upTo5500": "5.500'e kadar",
+      "upTo3500": "3.500'e kadar",
+      "local": "Lokal"
+    },
+    "items": {
+      "sapphireFue": {
+        "name": "Safir FUE",
+        "summary": "Daha küçük kanallar ve daha yüksek yoğunluk için safir uçlu bıçaklarla modern FUE.",
+        "bestFor": "Çoğu hasta · Büyük seanslar · Sakal ve vücut donörü"
+      },
+      "dhi": {
+        "name": "DHI",
+        "summary": "Choi kalemleriyle doğrudan ekim. En yüksek hassasiyet; saç çizgisi ve tıraşsız kadın ekimi için ideal.",
+        "bestFor": "Ön saç çizgisi · Tıraşsız kadınlar · Kaşlar"
+      },
+      "myhaarFue": {
+        "name": "MyHaar FUE",
+        "summary": "Amiral gemimiz kombine protokol: gövdede Safir FUE + ön sırada DHI ile maksimum doğallık.",
+        "bestFor": "Norwood IV–V · 40 yaş üstü · Premium sonuçlar"
+      }
+    }
+  },
+  "TrustBadges": {
+    "accreditation": "Akreditasyon",
+    "guarantee": "Garanti",
+    "patients": "Hastalar",
+    "countries": "Ülkeler"
+  },
+  "AboutPage": {
+    "metaTitle": "Hakkımızda",
+    "imageAlt": "Den Haag'daki MyHaar Kliniği",
+    "stats": {
+      "patients": "Hasta",
+      "countries": "Ülke",
+      "years": "Yıl",
+      "successRate": "Başarı oranı"
+    },
+    "milestonesEyebrow": "Kilometre taşları",
+    "milestonesTitle": "Yirmi yıllık saç restorasyonu",
+    "timeline": [
+      { "year": "2006", "event": "Kuruluş. İlk MyHaar kliniği Den Haag'da açıldı." },
+      { "year": "2011", "event": "FUE tekniğine geçiş. Strip cerrahisi tamamen bırakıldı." },
+      { "year": "2014", "event": "Hollanda ve Avrupa genelinde 5.000'inci hasta." },
+      { "year": "2018", "event": "Safir FUE ve DHI standart hizmetlere dahil edildi." },
+      { "year": "2020", "event": "IGJ kaydı onaylandı. ISHRS üyeliği alındı." },
+      { "year": "2023", "event": "Kombine MyHaar FUE protokolü başlatıldı (arkada Safir + önde DHI)." },
+      { "year": "2025", "event": "15.000'inci hasta. Den Haag kliniği aracılığıyla 60'tan fazla ülkeden hastaya hizmet." }
+    ],
+    "standardsEyebrow": "Standartlar",
+    "standardsTitle": "Akreditasyonlar & üyelikler",
+    "certifications": [
+      { "name": "IGJ", "desc": "Hollanda Sağlık ve Gençlik Denetleme Kurumu (Inspectie Gezondheidszorg en Jeugd) kaydı." },
+      { "name": "BIG", "desc": "Cerrahlar aktif BIG kaydına sahiptir (Wet op de Beroepen in de Individuele Gezondheidszorg)." },
+      { "name": "ISHRS", "desc": "Uluslararası Saç Restorasyon Cerrahisi Derneği — cerrah üye." },
+      { "name": "ISO 9001:2015", "desc": "Kalite yönetim sistemi sertifikasyonu." }
+    ],
+    "technologyEyebrow": "Teknoloji",
+    "technologyTitle": "Her vakada kullandığımız ekipman",
+    "technologySubtitle": "Kalite ekipten gelir, teknoloji ise onu güçlendirir. Her MyHaar işleminin arkasındaki cihazlar bunlardır.",
+    "equipment": [
+      { "name": "Safir kristal bıçaklar", "desc": "Foliküler ünitelerinizin tam çapında kanal açmak için beş boyutta hazır safir uçlar." },
+      { "name": "Choi implanter kalemleri", "desc": "Doğal büyümenin açı ve derinliğinde DHI ekimi için üç çapta Kore yapımı hassas kalemler." },
+      { "name": "Büyütmeli mikroskoplar", "desc": "Her greft ekimden önce yüksek büyütmeli mikroskop altında incelenir." },
+      { "name": "Isı kontrollü saklama", "desc": "Folikül sağkalımını en üst düzeye çıkarmak için optimal sıcaklıkta tutulan greft saklama solüsyonu." }
+    ],
+    "resultsEyebrow": "Gerçek sonuçlar",
+    "resultsTitle": "Birkaç güncel sonuç",
+    "resultAlt": "Sonuç"
+  },
+  "ServicesPage": {
+    "metaTitle": "Hizmetler",
+    "eyebrow": "MyHaar tedavi menüsü",
+    "title": "Cerrah liderliğinde altı işlem, tek şeffaf bakım standardı",
+    "intro": "Aşağıdaki her tedavi, Den Haag'daki baş cerrahi ekibimiz tarafından bizzat uygulanır. Tam saç çizgisi rekonstrüksiyonundan hassas kaş restorasyonuna kadar aynı felsefe geçerlidir: önce tasarım, ödünsüz yoğunluk ve ameliyat gününün çok ötesine uzanan takip.",
+    "empty": "Uygun hizmet yok.",
+    "freeConsultation": "Ücretsiz konsültasyon",
+    "faqEyebrow": "SSS",
+    "faqTitle": "Sıkça sorulan sorular",
+    "faqSubtitle": "Koordinatörlerimizin en sık yanıtladığı sorulara hızlı bir bakış. Eksik bir şey mi var? WhatsApp veya iletişim formu ile bize ulaşın."
+  },
+  "ServiceDetail": {
+    "candidateYes": [
+      "Stabil saç dökülme paterni (Norwood 2–6 veya kadın tipi)",
+      "Ense ve yanlarda yeterli donör yoğunluğu",
+      "Kapsama ve zaman çizelgesi konusunda gerçekçi beklentiler",
+      "İyi genel sağlık (ameliyat öncesi kan tahlillerinde tıbbi onay)"
+    ],
+    "candidateNo": [
+      "Aktif otoimmün saç dökülmesi (tedavi edilmemiş alopesi areata)",
+      "Kontrolsüz diyabet veya kanama bozukluğu",
+      "Önceki strip cerrahisi nedeniyle ciddi donör tükenmesi",
+      "Beden algısı bozukluğu veya gerçekçi olmayan beklentiler"
+    ],
+    "included": [
+      "Ücretsiz cerrah konsültasyonu ve saç çizgisi tasarımı",
+      "Ameliyat öncesi kan tahlilleri",
+      "Safir / Choi enstrümanlarıyla işlemin tamamı",
+      "Aynı gün PRP destek seansı",
+      "Tüm ameliyat sonrası ilaçlar ve bakım seti",
+      "İlk klinik yıkama + yazılı iyileşme bilgilendirmesi",
+      "Çok dilli bakım: Nederlands · English · Türkçe · Deutsch",
+      "3., 6., 12. ve 18. aylarda kontroller",
+      "18 ay yazılı çıkma garantisi"
+    ],
+    "whoForEyebrow": "Uygun aday mısınız?",
+    "whoForTitle": "Bu işlem kimler için",
+    "whoForSubtitle": "İşlem uygun değilse hastayı geri çeviririz. Hacim yerine dürüstlük, bakım standardımızın bir parçasıdır.",
+    "guarantee": "Garanti",
+    "guaranteeValue": "18 ay",
+    "includedTitle": "Pakete dahil olanlar",
+    "goodFit": "Muhtemelen uygun",
+    "declineOrRefer": "Reddedebilir veya yönlendirebiliriz",
+    "resultsEyebrow": "Gerçek sonuçlar",
+    "resultsTitle": "Güncel sonuçlar",
+    "resultAlt": "Sonuç",
+    "monthsPostOp": "işlemden {months} ay sonra",
+    "voicesEyebrow": "Hasta sesleri",
+    "voicesTitle": "Hastalarımız ne diyor",
+    "faqEyebrow": "SSS",
+    "faqTitle": "Sık sorulan sorular"
   },
   "Admin": {
     "dashboard": "Yönetim Paneli",

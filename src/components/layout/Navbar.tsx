@@ -98,13 +98,13 @@ export function Navbar({ brand, logoUrl, whatsapp, items, serviceSubmenu }: Prop
           <span className="sr-only">{brand}</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label={t('primaryNav')}>
           {useDb
             ? items!.map((item) =>
-                renderDesktopItem(item.label, item.href, item.target, isActive, anchorHref, submenu)
+                renderDesktopItem(item.label, item.href, item.target, isActive, anchorHref, submenu, t('allServices'))
               )
             : FALLBACK_NAV.map((item) =>
-                renderDesktopItem(t(item.key), item.href, '_self', isActive, anchorHref, submenu)
+                renderDesktopItem(t(item.key), item.href, '_self', isActive, anchorHref, submenu, t('allServices'))
               )}
         </nav>
 
@@ -131,9 +131,9 @@ export function Navbar({ brand, logoUrl, whatsapp, items, serviceSubmenu }: Prop
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label="Toggle menu"
+          aria-label={t('toggleMenu')}
         >
-          <span className="sr-only">Menu</span>
+          <span className="sr-only">{t('menu')}</span>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             {open ? (
               <>
@@ -154,7 +154,7 @@ export function Navbar({ brand, logoUrl, whatsapp, items, serviceSubmenu }: Prop
       {open && (
         <div id="mobile-menu" className="lg:hidden">
           <div className="container-page space-y-4 border-t border-slate-100 py-6">
-            <nav className="flex flex-col gap-1" aria-label="Mobile">
+            <nav className="flex flex-col gap-1" aria-label={t('mobileNav')}>
               {(useDb ? items! : FALLBACK_NAV).map((rawItem) => {
                 const label = 'label' in rawItem ? rawItem.label : t((rawItem as NavbarItem).key);
                 const href = rawItem.href;
@@ -185,7 +185,7 @@ export function Navbar({ brand, logoUrl, whatsapp, items, serviceSubmenu }: Prop
                             onClick={() => setOpen(false)}
                             className="rounded-md px-3 py-1.5 text-sm font-semibold text-[var(--color-primary-darker)] hover:bg-[var(--color-primary)]/10"
                           >
-                            All services
+                            {t('allServices')}
                           </Link>
                           {submenu.map((s) => (
                             <Link
@@ -268,7 +268,8 @@ function renderDesktopItem(
   target: string | undefined,
   isActive: (href: string) => boolean,
   anchorHref: (hash: string) => string,
-  submenu: SubmenuItem[]
+  submenu: SubmenuItem[],
+  allServicesLabel: string
 ) {
   const baseCls = `text-sm font-medium transition hover:text-[var(--color-primary-darker)] ${
     isActive(href) ? 'text-[var(--color-primary-darker)]' : 'text-slate-700'
@@ -304,7 +305,7 @@ function renderDesktopItem(
               href="/services"
               className="block bg-[var(--color-primary)]/8 px-5 py-3 text-xs font-semibold uppercase tracking-widest text-[var(--color-primary-darker)] hover:bg-[var(--color-primary)]/15"
             >
-              All services →
+              {allServicesLabel} →
             </Link>
             <ul className="py-2">
               {submenu.map((s) => (

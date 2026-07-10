@@ -44,7 +44,7 @@ export async function RecoveryTimeline({ locale }: { locale: string }) {
                 <div className="relative aspect-[4/5]">
                   <Image
                     src={image}
-                    alt="MyHaar follow-up care"
+                    alt={t('imageAlt')}
                     fill
                     sizes="(min-width: 1024px) 420px, 100vw"
                     className="object-cover"

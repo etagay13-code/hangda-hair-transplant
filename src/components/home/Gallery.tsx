@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { blockField, getPageBlock } from '@/lib/page-blocks';
+import { preferLocale } from '@/lib/locale-rows';
 import type { GalleryItem } from '@/types';
 
 export async function Gallery({ locale }: { locale: string }) {
@@ -13,14 +14,13 @@ export async function Gallery({ locale }: { locale: string }) {
       .select('*')
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
-      .order('order_index', { ascending: true })
-      .limit(6),
+      .order('order_index', { ascending: true }),
     getTranslations('Gallery'),
     getTranslations('Common'),
     getPageBlock('home', 'gallery', locale),
   ]);
 
-  const items = (data ?? []) as GalleryItem[];
+  const items = preferLocale((data ?? []) as GalleryItem[], locale).slice(0, 6);
   const eyebrow = blockField(block?.eyebrow, t('title'));
   const title = blockField(block?.title, t('title'));
   const subtitle = blockField(block?.subtitle, t('subtitle'));

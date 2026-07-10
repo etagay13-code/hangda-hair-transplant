@@ -18,7 +18,10 @@
     "freeConsultation": "Gratis consult",
     "whatsapp": "WhatsApp",
     "call": "Bel ons",
-    "email": "E-mail"
+    "email": "E-mail",
+    "grafts": "grafts",
+    "getDirections": "Route bekijken",
+    "whatsappAria": "Chat via WhatsApp"
   },
   "Navigation": {
     "home": "Home",
@@ -30,7 +33,13 @@
     "blog": "Blog",
     "faq": "Veelgestelde vragen",
     "contact": "Contact",
-    "consultation": "Gratis consult"
+    "consultation": "Gratis consult",
+    "toggleMenu": "Menu openen of sluiten",
+    "menu": "Menu",
+    "allServices": "Alle behandelingen",
+    "primaryNav": "Hoofdnavigatie",
+    "mobileNav": "Mobiele navigatie",
+    "language": "Taal"
   },
   "Hero": {
     "badge": "Premium haarherstel",
@@ -43,14 +52,27 @@
       "experience": "Jaar ervaring",
       "success": "Succespercentage",
       "countries": "Landen bediend"
-    }
+    },
+    "successRate": "Slagingspercentage",
+    "writtenGuarantee": "Schriftelijke garantie",
+    "guaranteeValue": "18 mnd.",
+    "resultEyebrow": "Recent resultaat · MyHaar FUE",
+    "resultTitle": "3.400 grafts · 12 maanden",
+    "imageAlt": "Echt resultaat van een MyHaar-patiënt",
+    "scrollToServices": "Scroll naar behandelingen",
+    "explore": "Ontdek"
   },
   "Services": {
     "title": "Onze Diensten",
     "subtitle": "Uitgebreide haartransplantatie-oplossingen op maat",
     "viewService": "Bekijk dienst",
     "priceFrom": "Vanaf",
-    "duration": "Duur"
+    "duration": "Duur",
+    "sectionLabel": "Behandeling",
+    "anesthesia": "Verdoving",
+    "anesthesiaLocal": "Lokaal",
+    "allInclusive": "All-inclusive pakket met hotel, vervoer en levenslange nazorg",
+    "getQuote": "Vraag een offerte aan"
   },
   "WhyUs": {
     "title": "Waarom MyHaar",
@@ -75,7 +97,10 @@
     "step3Title": "Behandeldag",
     "step3Desc": "Comfortabele, professionele behandeling",
     "step4Title": "Herstel & Resultaten",
-    "step4Desc": "Doorlopende ondersteuning tijdens de groei"
+    "step4Desc": "Doorlopende ondersteuning tijdens de groei",
+    "eyebrow": "Een helder pad",
+    "heading": "Vier stappen van consult tot zelfvertrouwen",
+    "imageAlt": "Patiëntconsult bij MyHaar"
   },
   "Gallery": {
     "title": "Voor & Na",
@@ -83,13 +108,17 @@
     "before": "Voor",
     "after": "Na",
     "grafts": "Grafts",
-    "monthsAfter": "Maanden Na"
+    "monthsAfter": "Maanden Na",
+    "filterAll": "Alle",
+    "empty": "Nog geen resultaten.",
+    "metaTitle": "Galerij"
   },
   "Testimonials": {
     "title": "Patiëntenverhalen",
     "subtitle": "Hoor van mensen die hun leven hebben veranderd",
     "rating": "Beoordeling",
-    "verified": "Geverifieerde patiënt"
+    "verified": "Geverifieerde patiënt",
+    "grafts": "grafts"
   },
   "Team": {
     "title": "Ontmoet Ons Team",
@@ -118,7 +147,9 @@
     "subtitle": "Inzichten, tips en verhalen over haarherstel",
     "readingTime": "min leestijd",
     "publishedOn": "Gepubliceerd op",
-    "by": "door"
+    "by": "door",
+    "empty": "Nog geen artikelen.",
+    "noContent": "Geen inhoud."
   },
   "FAQ": {
     "title": "Veelgestelde Vragen",
@@ -135,7 +166,15 @@
     "addressLabel": "Adres",
     "phoneLabel": "Telefoon",
     "emailLabel": "E-mail",
-    "hoursLabel": "Openingstijden"
+    "hoursLabel": "Openingstijden",
+    "formTitle": "Vraag uw gratis consult aan",
+    "formSubtitle": "Stuur ons een paar gegevens en enkele foto's. Een medisch coördinator reageert binnen 24 uur met een beoordeling door de chirurg en een schriftelijke offerte.",
+    "travelEyebrow": "Reis & logistiek",
+    "travelTitle": "Uw reis plannen",
+    "replyWithinLabel": "Reactie binnen",
+    "replyWithinValue": "24 uur",
+    "languagesLabel": "Gesproken talen",
+    "freeConsultationLabel": "Gratis consult"
   },
   "ContactForm": {
     "name": "Volledige Naam",
@@ -165,7 +204,24 @@
     "formTitle": "Vraag uw gratis consult aan",
     "formSubtitle": "Een medisch coördinator reageert binnen 24 uur met een chirurg-geleide beoordeling, een persoonlijk plan en een schriftelijke offerte.",
     "talkNow": "Praat nu met ons",
-    "whatsappFastest": "WhatsApp · het snelst"
+    "whatsappFastest": "WhatsApp · het snelst",
+    "selectStage": "— Kies stadium —",
+    "norwood1": "Norwood 1 — Minimale terugtrekking",
+    "norwood2": "Norwood 2 — Lichte terugtrekking bij de slapen",
+    "norwood3": "Norwood 3 — Teruggetrokken slapen",
+    "norwood4": "Norwood 4 — Zichtbaar dunnere kruin",
+    "norwood5": "Norwood 5 — Vergevorderd haarverlies",
+    "norwood6": "Norwood 6 — Brug verdwenen",
+    "norwood7": "Norwood 7 — Hoefijzerpatroon",
+    "femaleDiffuse": "Diffuus haarverlies (vrouwelijk patroon)",
+    "notSure": "Weet ik niet — graag advies",
+    "prefWhatsapp": "WhatsApp",
+    "prefPhone": "Telefoon",
+    "prefEmail": "E-mail",
+    "ok": "OK",
+    "required": "Verplicht",
+    "invalidEmail": "Ongeldig e-mailadres",
+    "acceptToContinue": "Accepteer om verder te gaan"
   },
   "Footer": {
     "tagline": "Premium haarherstel wereldwijd vertrouwd",
@@ -213,7 +269,8 @@
       { "icon": "globe", "title": "Meertalige zorg", "desc": "Nederlands · English · Türkçe · Deutsch · العربية — coördinator altijd aan uw zijde." },
       { "icon": "shield-check", "title": "18 maanden schriftelijke garantie", "desc": "Als getransplanteerde follikels niet aanslaan, herimplanteren wij zonder chirurgische kosten." },
       { "icon": "calendar-check", "title": "Levenslange follow-up", "desc": "Gepland op 3, 6, 12 en 18 maanden — en daarna levenslang bereikbaar." }
-    ]
+    ],
+    "imageAlt": "MyHaar-kliniek in Den Haag"
   },
   "Recovery": {
     "eyebrow": "Herstel",
@@ -228,7 +285,8 @@
       { "when": "Maand 3–6", "title": "Hergroei begint", "desc": "Nieuwe groei komt door en wordt in de volgende maanden dikker en donkerder." },
       { "when": "Maand 6–12", "title": "Duidelijke verandering", "desc": "Het grootste deel van de zichtbare transformatie. Dichtheid en dekking verbeteren elke maand." },
       { "when": "Maand 12–18", "title": "Eindresultaat", "desc": "De definitieve dichtheid en textuur worden beoordeeld. De 18-maanden schriftelijke groeigarantie dekt deze periode." }
-    ]
+    ],
+    "imageAlt": "MyHaar nazorg"
   },
   "Departments": {
     "eyebrow": "Specialistische Afdelingen",
@@ -285,6 +343,12 @@
       "description": "Niet-chirurgische regeneratieve therapie met uw eigen plaatjesrijk plasma — stimuleert slapende follikels, vertraagt actief verlies, versnelt het herstel na een transplantatie. Sessies van 45 minuten, geen hersteltijd.",
       "featureTitle": "Uit uw eigen bloed",
       "featureSub": "Geen medicijnen · geen synthetische groeifactoren"
+    },
+    "unit": {
+      "hrs": "uur",
+      "days": "dagen",
+      "min": "min",
+      "plus": "+"
     }
   },
   "QuoteQuiz": {
@@ -336,7 +400,31 @@
     "successTitle": "Uw plan is onderweg",
     "successBody": "Bedankt. Ons chirurgenteam beoordeelt uw situatie en deelt binnen 24 uur een persoonlijk plan en offerte. WhatsApp is het snelste kanaal voor een sneller antwoord.",
     "successWhatsapp": "Versnel via WhatsApp",
-    "errorMessage": "Er is iets misgegaan. Bereik ons direct via info@myhaar.com."
+    "errorMessage": "Er is iets misgegaan. Bereik ons direct via info@myhaar.com.",
+    "countries": {
+      "netherlands": "Nederland",
+      "belgium": "België",
+      "germany": "Duitsland",
+      "france": "Frankrijk",
+      "unitedKingdom": "Verenigd Koninkrijk",
+      "sweden": "Zweden",
+      "norway": "Noorwegen",
+      "denmark": "Denemarken",
+      "finland": "Finland",
+      "spain": "Spanje",
+      "italy": "Italië",
+      "austria": "Oostenrijk",
+      "switzerland": "Zwitserland",
+      "ireland": "Ierland",
+      "luxembourg": "Luxemburg",
+      "portugal": "Portugal",
+      "unitedStates": "Verenigde Staten",
+      "canada": "Canada",
+      "uae": "VAE",
+      "saudiArabia": "Saoedi-Arabië",
+      "turkiye": "Turkije",
+      "other": "Anders"
+    }
   },
   "Popup": {
     "lineOne": "DE BESTE TIJD VOOR",
@@ -357,6 +445,142 @@
       "guarantee": "18 maanden schriftelijke garantie"
     },
     "close": "Sluiten"
+  },
+  "Techniques": {
+    "eyebrow": "Vergelijk technieken",
+    "title": "Drie technieken. Eén zorgstandaard.",
+    "subtitle": "Kies de aanpak die past bij uw haarverliespatroon, donorcapaciteit en levensstijl. Elk pakket omvat de ingreep, alle medicatie, de PRP-ondersteuningssessie en levenslange nazorg in onze kliniek in Den Haag.",
+    "mostPopular": "Meest gekozen",
+    "bestFor": "Meest geschikt voor",
+    "duration": "Duur",
+    "anesthesia": "Verdoving",
+    "maxGrafts": "Max. grafts / sessie",
+    "quoteLabel": "Offerte",
+    "quoteValue": "Persoonlijk na gratis consult",
+    "learnMore": "Meer weten",
+    "values": {
+      "h6to8": "6–8 u",
+      "h7to9": "7–9 u",
+      "upTo5500": "Tot 5.500",
+      "upTo3500": "Tot 3.500",
+      "local": "Lokaal"
+    },
+    "items": {
+      "sapphireFue": {
+        "name": "Saffier FUE",
+        "summary": "Moderne FUE met saffieren mesjes voor kleinere incisies en hogere dichtheid.",
+        "bestFor": "De meeste patiënten · Grote sessies · Baard- en lichaamsdonor"
+      },
+      "dhi": {
+        "name": "DHI",
+        "summary": "Directe implantatie met Choi-pennen. Hoogste precisie; ideaal voor haarlijnen en vrouwen zonder scheren.",
+        "bestFor": "Voorste haarlijn · Vrouwen zonder scheren · Wenkbrauwen"
+      },
+      "myhaarFue": {
+        "name": "MyHaar FUE",
+        "summary": "Ons vlaggenschipprotocol: Saffier FUE voor het hoofdgebied + DHI-afwerking vooraan voor maximale natuurlijkheid.",
+        "bestFor": "Norwood IV–V · 40-plussers · Premium resultaten"
+      }
+    }
+  },
+  "TrustBadges": {
+    "accreditation": "Accreditatie",
+    "guarantee": "Garantie",
+    "patients": "Patiënten",
+    "countries": "Landen"
+  },
+  "AboutPage": {
+    "metaTitle": "Over ons",
+    "imageAlt": "MyHaar-kliniek in Den Haag",
+    "stats": {
+      "patients": "Patiënten",
+      "countries": "Landen",
+      "years": "Jaar",
+      "successRate": "Slagingspercentage"
+    },
+    "milestonesEyebrow": "Mijlpalen",
+    "milestonesTitle": "Twee decennia haarherstel",
+    "timeline": [
+      { "year": "2006", "event": "Oprichting. De eerste MyHaar-kliniek opent in Den Haag." },
+      { "year": "2011", "event": "Invoering van de FUE-techniek. Striptechniek wordt volledig gestaakt." },
+      { "year": "2014", "event": "5.000e patiënt behandeld in Nederland en Europa." },
+      { "year": "2018", "event": "Saffier FUE en DHI opgenomen als standaardbehandelingen." },
+      { "year": "2020", "event": "IGJ-registratie bevestigd. ISHRS-lidmaatschap toegekend." },
+      { "year": "2023", "event": "Gecombineerd MyHaar FUE-protocol gelanceerd (Saffier achter + DHI voor)." },
+      { "year": "2025", "event": "15.000e patiënt. Patiënten uit meer dan 60 landen behandeld in de kliniek in Den Haag." }
+    ],
+    "standardsEyebrow": "Normen",
+    "standardsTitle": "Accreditaties & lidmaatschappen",
+    "certifications": [
+      { "name": "IGJ", "desc": "Geregistreerd bij de Inspectie Gezondheidszorg en Jeugd." },
+      { "name": "BIG", "desc": "Chirurgen hebben een actieve BIG-registratie (Wet op de Beroepen in de Individuele Gezondheidszorg)." },
+      { "name": "ISHRS", "desc": "International Society of Hair Restoration Surgery — chirurg-lid." },
+      { "name": "ISO 9001:2015", "desc": "Certificering van het kwaliteitsmanagementsysteem." }
+    ],
+    "technologyEyebrow": "Technologie",
+    "technologyTitle": "Apparatuur die we bij elke ingreep gebruiken",
+    "technologySubtitle": "Kwaliteit komt van het team, maar technologie versterkt het. Dit zijn de instrumenten achter elke MyHaar-ingreep.",
+    "equipment": [
+      { "name": "Saffieren kristalmesjes", "desc": "Voorgesneden saffieren tips in vijf maten om kanalen te openen op exact de diameter van uw follikeleenheden." },
+      { "name": "Choi-implanterpennen", "desc": "Koreaanse precisiepennen in drie diameters voor DHI-implantatie onder de hoek en diepte van natuurlijke groei." },
+      { "name": "Vergrotingsmicroscopen", "desc": "Elke graft wordt vóór implantatie onder een sterk vergrotende microscoop beoordeeld." },
+      { "name": "Temperatuurgeregelde bewaring", "desc": "Bewaarvloeistof voor grafts op optimale temperatuur om follikeloverleving te maximaliseren." }
+    ],
+    "resultsEyebrow": "Echte resultaten",
+    "resultsTitle": "Een paar recente resultaten",
+    "resultAlt": "Resultaat"
+  },
+  "ServicesPage": {
+    "metaTitle": "Behandelingen",
+    "eyebrow": "Het MyHaar-behandelmenu",
+    "title": "Zes ingrepen onder leiding van een chirurg, één transparante zorgstandaard",
+    "intro": "Elke behandeling hieronder wordt persoonlijk uitgevoerd door ons hoofdchirurgisch team in Den Haag. Van een volledige reconstructie van de haarlijn tot een fijne wenkbrauwherstelling geldt dezelfde filosofie: eerst het ontwerp, dichtheid zonder compromis, en nazorg die veel langer duurt dan de operatiedag.",
+    "empty": "Geen behandelingen beschikbaar.",
+    "freeConsultation": "Gratis consult",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Veelgestelde vragen",
+    "faqSubtitle": "Een snelle blik op de vragen die onze coördinatoren het vaakst beantwoorden. Mist u iets? Bereik ons via WhatsApp of het contactformulier."
+  },
+  "ServiceDetail": {
+    "candidateYes": [
+      "Stabiel haarverliespatroon (Norwood 2–6 of vrouwelijk patroon)",
+      "Voldoende donordichtheid aan achter- en zijkant",
+      "Realistische verwachtingen over dekking en tijdlijn",
+      "Goede algemene gezondheid (medische goedkeuring bij het preoperatieve bloedonderzoek)"
+    ],
+    "candidateNo": [
+      "Actief auto-immuun haarverlies (onbehandelde alopecia areata)",
+      "Ongereguleerde diabetes of stollingsstoornis",
+      "Ernstig uitgeputte donorzone door eerdere striptechniek",
+      "Body dysmorphia of onrealistische verwachtingen"
+    ],
+    "included": [
+      "Gratis consult met de chirurg en ontwerp van de haarlijn",
+      "Preoperatief bloedonderzoek",
+      "De volledige ingreep met saffier-/Choi-instrumenten",
+      "PRP-ondersteuningssessie op dezelfde dag",
+      "Alle postoperatieve medicatie en verzorgingspakket",
+      "Eerste klinische wasbeurt + schriftelijke herstelinstructies",
+      "Meertalige zorg: Nederlands · English · Türkçe · Deutsch",
+      "Controles na 3, 6, 12 en 18 maanden",
+      "Schriftelijke groeigarantie van 18 maanden"
+    ],
+    "whoForEyebrow": "Bent u een geschikte kandidaat?",
+    "whoForTitle": "Voor wie deze ingreep bedoeld is",
+    "whoForSubtitle": "We wijzen patiënten af wanneer de ingreep niet passend is. Eerlijkheid boven aantallen hoort bij onze zorgstandaard.",
+    "guarantee": "Garantie",
+    "guaranteeValue": "18 mnd.",
+    "includedTitle": "Wat is inbegrepen",
+    "goodFit": "Waarschijnlijk geschikt",
+    "declineOrRefer": "We wijzen af of verwijzen door",
+    "resultsEyebrow": "Echte resultaten",
+    "resultsTitle": "Recente resultaten",
+    "resultAlt": "Resultaat",
+    "monthsPostOp": "{months} maanden na de ingreep",
+    "voicesEyebrow": "Patiëntverhalen",
+    "voicesTitle": "Wat onze patiënten zeggen",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Veelgestelde vragen"
   },
   "Admin": {
     "dashboard": "Dashboard",

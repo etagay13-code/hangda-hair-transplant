@@ -15,9 +15,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const seo = await getPageSeo('contact', locale);
+  const [seo, tNav] = await Promise.all([
+    getPageSeo('contact', locale),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
   return {
-    title: seo?.title || 'Contact',
+    title: seo?.title || tNav('contact'),
     description: seo?.description ?? undefined,
     keywords: seo?.keywords ?? undefined,
   };
@@ -53,6 +56,7 @@ export default async function ContactPage({ params }: Props) {
   const services = (servicesData ?? []).map((s) => ({ slug: s.slug, title: s.title }));
   const faqs = (faqData ?? []) as Faq[];
 
+  const brand = getSetting(settings, 'site_name', 'MyHaar');
   const phone = getSetting(settings, 'contact_phone');
   const whatsapp = getSetting(settings, 'contact_whatsapp');
   const email = getSetting(settings, 'contact_email');
@@ -130,7 +134,11 @@ export default async function ContactPage({ params }: Props) {
 
           {/* Map + Talk now */}
           <aside className="lg:col-span-2 space-y-6">
-            <GoogleMap query={mapQuery} title={`MyHaar Clinic — ${address}`} />
+            <GoogleMap
+              query={mapQuery}
+              title={`${brand} — ${address}`}
+              directionsLabel={tCommon('getDirections')}
+            />
 
             <div className="rounded-2xl bg-gradient-to-br from-[var(--color-primary)]/15 to-white p-5 ring-1 ring-[var(--color-primary)]/20 sm:p-6">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)]">
@@ -191,10 +199,10 @@ export default async function ContactPage({ params }: Props) {
         <section className="section bg-slate-50">
           <div className="container-page mx-auto max-w-3xl">
             <p className="text-center text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">
-              Travel & logistics
+              {t('travelEyebrow')}
             </p>
             <h2 className="heading-display mt-3 text-center text-3xl sm:text-4xl">
-              Planning your trip
+              {t('travelTitle')}
             </h2>
             <div className="mt-10 space-y-3">
               {faqs.map((q) => (
@@ -218,9 +226,9 @@ export default async function ContactPage({ params }: Props) {
 
       <section className="bg-[var(--color-primary-darker)] text-white">
         <div className="container-page grid gap-6 py-14 text-center sm:py-16 md:grid-cols-3">
-          <Stat label="Reply within" value="24 hours" />
-          <Stat label="Languages spoken" value="EN · NL · DE · TR · AR" />
-          <Stat label="Free consultation" value={tCommon('freeConsultation')} />
+          <Stat label={t('replyWithinLabel')} value={t('replyWithinValue')} />
+          <Stat label={t('languagesLabel')} value="EN · NL · DE · TR · AR" />
+          <Stat label={t('freeConsultationLabel')} value={tCommon('freeConsultation')} />
         </div>
       </section>
     </main>

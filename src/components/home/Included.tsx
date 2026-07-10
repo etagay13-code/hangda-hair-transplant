@@ -73,7 +73,7 @@ export async function Included({ locale }: { locale: string }) {
                 <div className="relative aspect-[4/5]">
                   <Image
                     src={image}
-                    alt="MyHaar clinic in Den Haag"
+                    alt={t('imageAlt')}
                     fill
                     sizes="(min-width: 1024px) 440px, 100vw"
                     className="object-cover"

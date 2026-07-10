@@ -14,7 +14,7 @@ interface Department {
   key: string;
   procedures: Procedure[];
   badge?: boolean;
-  stats: { labelKey: string; valueKey: string; em?: string }[];
+  stats: { labelKey: string; valueKey: string; emKey?: string }[];
   icon: React.ReactNode;
 }
 
@@ -27,10 +27,10 @@ const DEPARTMENTS: Department[] = [
     key: 'surgical',
     badge: true,
     stats: [
-      { labelKey: 'duration', valueKey: 'hours6to8', em: 'hrs' },
+      { labelKey: 'duration', valueKey: 'hours6to8', emKey: 'hrs' },
       { labelKey: 'setting', valueKey: 'dayClinic' },
-      { labelKey: 'recovery', valueKey: 'days10to14', em: 'days' },
-      { labelKey: 'patientsPerYear', valueKey: 'patients', em: '+' },
+      { labelKey: 'recovery', valueKey: 'days10to14', emKey: 'days' },
+      { labelKey: 'patientsPerYear', valueKey: 'patients', emKey: 'plus' },
     ],
     procedures: [
       { slug: 'sapphire-fue', titleKey: 'fue' },
@@ -42,9 +42,9 @@ const DEPARTMENTS: Department[] = [
   {
     key: 'specialty',
     stats: [
-      { labelKey: 'duration', valueKey: 'hours3to6', em: 'hrs' },
+      { labelKey: 'duration', valueKey: 'hours3to6', emKey: 'hrs' },
       { labelKey: 'setting', valueKey: 'dayClinic' },
-      { labelKey: 'recovery', valueKey: 'days7to10', em: 'days' },
+      { labelKey: 'recovery', valueKey: 'days7to10', emKey: 'days' },
       { labelKey: 'graftsPerBrow', valueKey: 'grafts' },
     ],
     procedures: [
@@ -56,7 +56,7 @@ const DEPARTMENTS: Department[] = [
   {
     key: 'wellness',
     stats: [
-      { labelKey: 'duration', valueKey: 'min45to60', em: 'min' },
+      { labelKey: 'duration', valueKey: 'min45to60', emKey: 'min' },
       { labelKey: 'downtime', valueKey: 'none' },
       { labelKey: 'course', valueKey: 'sessions3' },
       { labelKey: 'spacing', valueKey: 'weeks4' },
@@ -172,7 +172,11 @@ export function Departments({ locale }: { locale: string }) {
                   </p>
                   <p className="mt-1 text-xl font-bold text-[var(--color-primary-darker)]">
                     {t(`value.${s.valueKey}`)}
-                    {s.em && <em className="ml-1 text-xs font-medium not-italic text-slate-500">{s.em}</em>}
+                    {s.emKey && (
+                      <em className="ml-1 text-xs font-medium not-italic text-slate-500">
+                        {t(`unit.${s.emKey}`)}
+                      </em>
+                    )}
                   </p>
                 </div>
               ))}

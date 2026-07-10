@@ -101,7 +101,7 @@ export async function Services({ locale }: { locale: string }) {
                   className={`lg:col-span-6 ${reverse ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}`}
                 >
                   <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[var(--color-primary)]">
-                    Service · 0{i + 1}
+                    {t('sectionLabel')} · 0{i + 1}
                   </p>
                   <h3 className="heading-display mt-4 text-3xl sm:text-4xl">{s.title}</h3>
                   {s.short_description && (
@@ -112,14 +112,18 @@ export async function Services({ locale }: { locale: string }) {
                   <ul className="mt-7 space-y-2 text-sm text-slate-600">
                     {s.duration && (
                       <li className="flex items-center gap-2">
-                        <Dot /> Duration: <strong className="text-[var(--color-primary-darker)]">{s.duration}</strong>
+                        <Dot /> {t('duration')}:{' '}
+                        <strong className="text-[var(--color-primary-darker)]">{s.duration}</strong>
                       </li>
                     )}
                     <li className="flex items-center gap-2">
-                      <Dot /> Anesthesia: <strong className="text-[var(--color-primary-darker)]">Local</strong>
+                      <Dot /> {t('anesthesia')}:{' '}
+                      <strong className="text-[var(--color-primary-darker)]">
+                        {t('anesthesiaLocal')}
+                      </strong>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Dot /> All-inclusive package with hotel, transfers, and lifetime follow-up
+                      <Dot /> {t('allInclusive')}
                     </li>
                   </ul>
                   <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -127,7 +131,7 @@ export async function Services({ locale }: { locale: string }) {
                       {t('viewService')} →
                     </Link>
                     <a href="#contact" className="link-grow text-sm font-semibold text-[var(--color-primary-darker)]">
-                      Get a quote
+                      {t('getQuote')}
                     </a>
                   </div>
                 </RevealOnScroll>

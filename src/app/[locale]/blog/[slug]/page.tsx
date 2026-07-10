@@ -93,7 +93,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
             ) : (
-              <p className="text-slate-600">No content.</p>
+              <p className="text-slate-600">{t('noContent')}</p>
             )}
             {post.tags && post.tags.length > 0 && (
               <div className="mt-10 flex flex-wrap gap-2 border-t border-slate-100 pt-6">

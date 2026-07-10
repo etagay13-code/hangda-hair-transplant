@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server';
 import { getSetting, getSiteSettings } from '@/lib/settings';
 
 function bool(value: string | null | undefined, fallback = true): boolean {
@@ -9,28 +10,28 @@ function bool(value: string | null | undefined, fallback = true): boolean {
 }
 
 export async function TrustBadges({ locale }: { locale: string }) {
-  const settings = await getSiteSettings(locale);
+  const [settings, t] = await Promise.all([getSiteSettings(locale), getTranslations('TrustBadges')]);
   const sectionVisible = bool(getSetting(settings, 'trust_section_visible'), true);
   if (!sectionVisible) return null;
 
   const items = [
     {
-      label: 'Accreditation',
+      label: t('accreditation'),
       value: getSetting(settings, 'trust_certifications'),
       visible: bool(getSetting(settings, 'trust_certifications_visible'), true),
     },
     {
-      label: 'Guarantee',
+      label: t('guarantee'),
       value: getSetting(settings, 'trust_guarantee_years'),
       visible: bool(getSetting(settings, 'trust_guarantee_visible'), true),
     },
     {
-      label: 'Patients',
+      label: t('patients'),
       value: getSetting(settings, 'trust_patients_count'),
       visible: bool(getSetting(settings, 'trust_patients_visible'), true),
     },
     {
-      label: 'Countries',
+      label: t('countries'),
       value: getSetting(settings, 'trust_countries_count'),
       visible: bool(getSetting(settings, 'trust_countries_visible'), true),
     },
