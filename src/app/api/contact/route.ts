@@ -2,7 +2,33 @@ import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { routing } from '@/i18n/routing';
+import { dispatchLead } from '@/lib/integrations/dispatcher';
+import type { LeadPayload } from '@/lib/integrations/types';
 import type { ApiResponse, ContactFormPayload } from '@/types';
+
+/** Maps a persisted contacts row to the stable payload every adapter receives. */
+function toLeadPayload(form: string, row: Record<string, unknown>): LeadPayload {
+  const s = (v: unknown): string | null => (typeof v === 'string' && v.length > 0 ? v : null);
+  return {
+    form,
+    submittedAt: (s(row.created_at) ?? new Date().toISOString()),
+    contact: {
+      id: String(row.id),
+      name: String(row.name ?? ''),
+      email: s(row.email),
+      phone: s(row.phone),
+      country: s(row.country),
+      message: s(row.message),
+      service_interest: s(row.service_interest),
+      hair_loss_type: s(row.hair_loss_type),
+      locale: s(row.locale) ?? 'en',
+      source_page: s(row.source_page),
+      utm_source: s(row.utm_source),
+      utm_medium: s(row.utm_medium),
+      utm_campaign: s(row.utm_campaign),
+    },
+  };
+}
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -83,33 +109,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Look up form redirect config (webhook + success URL)
+    // success_url still comes from form_redirects (unchanged behaviour).
     const { data: redirect } = await supabase
       .from('form_redirects')
-      .select('*')
+      .select('success_url')
       .eq('form_name', formName)
       .eq('is_active', true)
       .maybeSingle();
 
-    // Fire webhook without blocking the response. A bare `void fetch(...)` is
-    // not safe on serverless: the function can be frozen the moment the response
-    // is sent, so the request may never leave. `after()` keeps the invocation
-    // alive until the callback settles.
-    if (redirect?.webhook_url) {
-      const webhookUrl = redirect.webhook_url;
+    // Fan the lead out to every active integration (CRM webhooks, email) after
+    // the response is sent. `after()` keeps the serverless invocation alive
+    // until dispatch settles — a bare `void` promise can be frozen mid-flight.
+    // Each delivery is recorded in integration_deliveries, so a transient
+    // failure is retried by the cron sweep rather than lost.
+    if (inserted) {
+      const lead = toLeadPayload(formName, inserted);
       after(async () => {
         try {
-          const res = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ form: formName, submission: inserted }),
-            signal: AbortSignal.timeout(10_000),
-          });
-          if (!res.ok) {
-            console.error(`Webhook ${webhookUrl} responded ${res.status}`);
-          }
+          await dispatchLead(lead);
         } catch (err) {
-          console.error('Webhook error:', err);
+          console.error('Lead dispatch error:', err);
         }
       });
     }

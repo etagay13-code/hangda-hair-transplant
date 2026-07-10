@@ -407,6 +407,81 @@ export interface Database {
         };
         Relationships: EmptyRelationships;
       };
+      integrations: {
+        Row: {
+          id: string;
+          name: string;
+          provider: string;
+          config: Json;
+          form_names: string[];
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          provider: string;
+          config?: Json;
+          form_names?: string[];
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          provider?: string;
+          config?: Json;
+          form_names?: string[];
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: EmptyRelationships;
+      };
+      integration_deliveries: {
+        Row: {
+          id: string;
+          integration_id: string;
+          contact_id: string | null;
+          form_name: string | null;
+          status: string;
+          attempts: number;
+          last_error: string | null;
+          payload: Json;
+          next_retry_at: string | null;
+          delivered_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          integration_id: string;
+          contact_id?: string | null;
+          form_name?: string | null;
+          status?: string;
+          attempts?: number;
+          last_error?: string | null;
+          payload: Json;
+          next_retry_at?: string | null;
+          delivered_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          integration_id?: string;
+          contact_id?: string | null;
+          form_name?: string | null;
+          status?: string;
+          attempts?: number;
+          last_error?: string | null;
+          payload?: Json;
+          next_retry_at?: string | null;
+          delivered_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: EmptyRelationships;
+      };
       page_seo: {
         Row: {
           id: string;
