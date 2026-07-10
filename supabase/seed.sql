@@ -1,12 +1,12 @@
--- Hang Da Hair Transplant - Seed Data
+-- MyHaar Hair Transplant - Seed Data
 -- Defaults for site_settings, form_redirects, services, FAQ, page_seo
 
 -- ===============================
 -- Site Settings (general, contact, social, tracking)
 -- ===============================
 INSERT INTO site_settings (key, value, locale, category) VALUES
-  ('site_name', 'Hang Da Hair Transplant', 'all', 'general'),
-  ('site_title', 'Hang Da Hair Transplant - Premium Hair Restoration', 'all', 'general'),
+  ('site_name', 'MyHaar Hair Transplant Clinic', 'all', 'general'),
+  ('site_title', 'MyHaar — Hair restoration clinic in Den Haag', 'all', 'general'),
   ('site_description', 'World-class hair transplant clinic with proven results. Trusted by thousands of patients worldwide.', 'all', 'general'),
   ('default_og_image', '', 'all', 'general'),
   ('logo_url', '', 'all', 'general'),
@@ -14,15 +14,15 @@ INSERT INTO site_settings (key, value, locale, category) VALUES
 
   ('contact_phone', '+90 555 000 0000', 'all', 'contact'),
   ('contact_whatsapp', '+90 555 000 0000', 'all', 'contact'),
-  ('contact_email', 'info@hangda-hair.com', 'all', 'contact'),
+  ('contact_email', 'info@MyHaar-hair.com', 'all', 'contact'),
   ('contact_address', 'Istanbul, Turkey', 'all', 'contact'),
   ('contact_hours', 'Mon - Sat: 09:00 - 19:00', 'all', 'contact'),
 
-  ('social_instagram', 'https://instagram.com/hangda', 'all', 'social'),
-  ('social_facebook', 'https://facebook.com/hangda', 'all', 'social'),
-  ('social_youtube', 'https://youtube.com/@hangda', 'all', 'social'),
-  ('social_tiktok', 'https://tiktok.com/@hangda', 'all', 'social'),
-  ('social_x', 'https://x.com/hangda', 'all', 'social'),
+  ('social_instagram', 'https://instagram.com/MyHaar', 'all', 'social'),
+  ('social_facebook', 'https://facebook.com/MyHaar', 'all', 'social'),
+  ('social_youtube', 'https://youtube.com/@MyHaar', 'all', 'social'),
+  ('social_tiktok', 'https://tiktok.com/@MyHaar', 'all', 'social'),
+  ('social_x', 'https://x.com/MyHaar', 'all', 'social'),
 
   ('ga_measurement_id', '', 'all', 'tracking'),
   ('gtm_id', '', 'all', 'tracking'),
@@ -35,23 +35,23 @@ ON CONFLICT (key, locale) DO NOTHING;
 -- Form Redirects
 -- ===============================
 INSERT INTO form_redirects (form_name, success_url, email_to, is_active) VALUES
-  ('contact', '/thank-you', 'info@hangda-hair.com', true),
-  ('consultation', '/thank-you', 'info@hangda-hair.com', true),
-  ('quote', '/thank-you', 'info@hangda-hair.com', true),
-  ('callback', '/thank-you', 'info@hangda-hair.com', true),
-  ('newsletter', '/thank-you', 'info@hangda-hair.com', true)
+  ('contact', '/thank-you', 'info@MyHaar-hair.com', true),
+  ('consultation', '/thank-you', 'info@MyHaar-hair.com', true),
+  ('quote', '/thank-you', 'info@MyHaar-hair.com', true),
+  ('callback', '/thank-you', 'info@MyHaar-hair.com', true),
+  ('newsletter', '/thank-you', 'info@MyHaar-hair.com', true)
 ON CONFLICT (form_name) DO NOTHING;
 
 -- ===============================
 -- Services (EN)
 -- ===============================
 INSERT INTO services (slug, title, short_description, description, icon, price_from, duration, locale, order_index, is_active, meta_title, meta_description) VALUES
-  ('dhi-hair-transplant', 'DHI Hair Transplant', 'Direct Hair Implantation with Choi pens for precision.', 'DHI (Direct Hair Implantation) places follicles directly into the recipient area using Choi implanter pens, offering unmatched control over angle, depth, and density.', 'sparkles', 2500, '6-8 hours', 'en', 1, true, 'DHI Hair Transplant | Hang Da', 'Precision DHI hair transplant using Choi pens for natural, dense results.'),
-  ('sapphire-fue', 'Sapphire FUE', 'Modern FUE technique using sapphire blades for finer incisions.', 'Sapphire FUE uses precision sapphire-tipped blades to create smaller, smoother channels, improving healing and increasing density per square cm.', 'gem', 2000, '6-8 hours', 'en', 2, true, 'Sapphire FUE Hair Transplant | Hang Da', 'Sapphire FUE for faster healing, denser results, and natural hairlines.'),
-  ('beard-transplant', 'Beard Transplant', 'Restore and design a full, even beard.', 'Beard transplantation uses FUE or DHI to fill patchy areas or design a denser, sculpted beard line tailored to facial structure.', 'scissors', 1800, '4-6 hours', 'en', 3, true, 'Beard Transplant | Hang Da', 'Full, natural beard transplant tailored to your facial structure.'),
-  ('eyebrow-transplant', 'Eyebrow Transplant', 'Permanent, natural-looking eyebrow restoration.', 'Eyebrow transplant uses single-hair grafts placed at precise angles to recreate a full, expressive brow that grows permanently.', 'eye', 1500, '3-4 hours', 'en', 4, true, 'Eyebrow Transplant | Hang Da', 'Restore your eyebrows naturally and permanently with precision grafting.'),
-  ('women-hair-transplant', 'Women''s Hair Transplant', 'Restoration tailored for female hair loss patterns.', 'Specialized hair transplant techniques adapted to female hair loss, density requirements, and aesthetic goals.', 'heart', 2200, '6-8 hours', 'en', 5, true, 'Women''s Hair Transplant | Hang Da', 'Hair transplant techniques tailored to women''s hair loss patterns.'),
-  ('prp-treatment', 'PRP Hair Treatment', 'Platelet-rich plasma therapy to strengthen and grow hair.', 'PRP treatment uses your own concentrated growth factors to stimulate dormant follicles, slow loss, and accelerate post-op results.', 'droplet', 250, '45-60 minutes', 'en', 6, true, 'PRP Hair Treatment | Hang Da', 'Strengthen and regrow hair with PRP therapy, alone or alongside a transplant.')
+  ('dhi-hair-transplant', 'DHI Hair Transplant', 'Direct Hair Implantation with Choi pens for precision.', 'DHI (Direct Hair Implantation) places follicles directly into the recipient area using Choi implanter pens, offering unmatched control over angle, depth, and density.', 'sparkles', 2500, '6-8 hours', 'en', 1, true, 'DHI Hair Transplant | MyHaar', 'Precision DHI hair transplant using Choi pens for natural, dense results.'),
+  ('sapphire-fue', 'Sapphire FUE', 'Modern FUE technique using sapphire blades for finer incisions.', 'Sapphire FUE uses precision sapphire-tipped blades to create smaller, smoother channels, improving healing and increasing density per square cm.', 'gem', 2000, '6-8 hours', 'en', 2, true, 'Sapphire FUE Hair Transplant | MyHaar', 'Sapphire FUE for faster healing, denser results, and natural hairlines.'),
+  ('beard-transplant', 'Beard Transplant', 'Restore and design a full, even beard.', 'Beard transplantation uses FUE or DHI to fill patchy areas or design a denser, sculpted beard line tailored to facial structure.', 'scissors', 1800, '4-6 hours', 'en', 3, true, 'Beard Transplant | MyHaar', 'Full, natural beard transplant tailored to your facial structure.'),
+  ('eyebrow-transplant', 'Eyebrow Transplant', 'Permanent, natural-looking eyebrow restoration.', 'Eyebrow transplant uses single-hair grafts placed at precise angles to recreate a full, expressive brow that grows permanently.', 'eye', 1500, '3-4 hours', 'en', 4, true, 'Eyebrow Transplant | MyHaar', 'Restore your eyebrows naturally and permanently with precision grafting.'),
+  ('women-hair-transplant', 'Women''s Hair Transplant', 'Restoration tailored for female hair loss patterns.', 'Specialized hair transplant techniques adapted to female hair loss, density requirements, and aesthetic goals.', 'heart', 2200, '6-8 hours', 'en', 5, true, 'Women''s Hair Transplant | MyHaar', 'Hair transplant techniques tailored to women''s hair loss patterns.'),
+  ('prp-treatment', 'PRP Hair Treatment', 'Platelet-rich plasma therapy to strengthen and grow hair.', 'PRP treatment uses your own concentrated growth factors to stimulate dormant follicles, slow loss, and accelerate post-op results.', 'droplet', 250, '45-60 minutes', 'en', 6, true, 'PRP Hair Treatment | MyHaar', 'Strengthen and regrow hair with PRP therapy, alone or alongside a transplant.')
 ON CONFLICT (slug, locale) DO NOTHING;
 
 -- ===============================
@@ -115,13 +115,13 @@ ON CONFLICT DO NOTHING;
 -- Page SEO defaults
 -- ===============================
 INSERT INTO page_seo (page_key, locale, title, description, keywords) VALUES
-  ('home', 'en', 'Hang Da Hair Transplant - Premium Hair Restoration', 'World-class hair transplant clinic. DHI, Sapphire FUE, beard and eyebrow restoration. Free consultation.', 'hair transplant, DHI, sapphire FUE, hair restoration, Turkey'),
-  ('home', 'nl', 'Hang Da Haartransplantatie - Premium Haarherstel', 'Hoogwaardige haartransplantatiekliniek. DHI, saffier FUE, baard- en wenkbrauwherstel. Gratis consult.', 'haartransplantatie, DHI, saffier FUE, haarherstel, Turkije'),
-  ('home', 'tr', 'Hang Da Saç Ekimi - Premium Saç Restorasyonu', 'Dünya standardında saç ekim kliniği. DHI, Safir FUE, sakal ve kaş ekimi. Ücretsiz konsültasyon.', 'saç ekimi, DHI, safir FUE, saç restorasyonu, Türkiye'),
+  ('home', 'en', 'MyHaar Hair Transplant - Premium Hair Restoration', 'World-class hair transplant clinic. DHI, Sapphire FUE, beard and eyebrow restoration. Free consultation.', 'hair transplant, DHI, sapphire FUE, hair restoration, Turkey'),
+  ('home', 'nl', 'MyHaar Haartransplantatie - Premium Haarherstel', 'Hoogwaardige haartransplantatiekliniek. DHI, saffier FUE, baard- en wenkbrauwherstel. Gratis consult.', 'haartransplantatie, DHI, saffier FUE, haarherstel, Turkije'),
+  ('home', 'tr', 'MyHaar Saç Ekimi - Premium Saç Restorasyonu', 'Dünya standardında saç ekim kliniği. DHI, Safir FUE, sakal ve kaş ekimi. Ücretsiz konsültasyon.', 'saç ekimi, DHI, safir FUE, saç restorasyonu, Türkiye'),
 
-  ('about', 'en', 'About Hang Da Hair Transplant', 'Meet the team and discover the philosophy behind Hang Da Hair Transplant.', 'about hang da, hair clinic, team'),
-  ('about', 'nl', 'Over Hang Da Haartransplantatie', 'Ontmoet het team en ontdek de filosofie achter Hang Da.', 'over hang da, haarkliniek, team'),
-  ('about', 'tr', 'Hang Da Hakkında', 'Ekibimizle tanışın ve Hang Da Saç Ekimi felsefesini keşfedin.', 'hang da hakkında, saç kliniği, ekip'),
+  ('about', 'en', 'About MyHaar Hair Transplant', 'Meet the team and discover the philosophy behind MyHaar Hair Transplant.', 'about MyHaar, hair clinic, team'),
+  ('about', 'nl', 'Over MyHaar Haartransplantatie', 'Ontmoet het team en ontdek de filosofie achter MyHaar.', 'over MyHaar, haarkliniek, team'),
+  ('about', 'tr', 'MyHaar Hakkında', 'Ekibimizle tanışın ve MyHaar Saç Ekimi felsefesini keşfedin.', 'MyHaar hakkında, saç kliniği, ekip'),
 
   ('services', 'en', 'Our Hair Transplant Services', 'Explore DHI, Sapphire FUE, beard, eyebrow, women''s hair transplant and PRP.', 'hair transplant services, DHI, FUE, beard, eyebrow, PRP'),
   ('services', 'nl', 'Onze Haartransplantatiediensten', 'Ontdek DHI, saffier FUE, baard, wenkbrauw, vrouwen-haartransplantatie en PRP.', 'haartransplantatie diensten, DHI, FUE, baard, wenkbrauw, PRP'),
@@ -139,7 +139,7 @@ INSERT INTO page_seo (page_key, locale, title, description, keywords) VALUES
   ('faq', 'nl', 'Haartransplantatie FAQ', 'Antwoorden op veelgestelde vragen.', 'haartransplantatie faq, vragen'),
   ('faq', 'tr', 'Saç Ekimi SSS', 'Saç ekimi hakkında sıkça sorulan sorular.', 'saç ekimi sss, sorular'),
 
-  ('contact', 'en', 'Contact Us', 'Get in touch for a free consultation.', 'contact hang da, free consultation'),
-  ('contact', 'nl', 'Neem Contact Op', 'Neem contact op voor een gratis consult.', 'contact hang da, gratis consult'),
-  ('contact', 'tr', 'İletişim', 'Ücretsiz konsültasyon için bize ulaşın.', 'iletişim hang da, ücretsiz konsültasyon')
+  ('contact', 'en', 'Contact Us', 'Get in touch for a free consultation.', 'contact MyHaar, free consultation'),
+  ('contact', 'nl', 'Neem Contact Op', 'Neem contact op voor een gratis consult.', 'contact MyHaar, gratis consult'),
+  ('contact', 'tr', 'İletişim', 'Ücretsiz konsültasyon için bize ulaşın.', 'iletişim MyHaar, ücretsiz konsültasyon')
 ON CONFLICT (page_key, locale) DO NOTHING;
