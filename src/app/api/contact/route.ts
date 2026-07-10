@@ -1,6 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createAdminClient } from '@/lib/supabase/admin';
+import { routing } from '@/i18n/routing';
 import type { ApiResponse, ContactFormPayload } from '@/types';
 
 export const runtime = 'nodejs';
@@ -18,7 +19,10 @@ const contactSchema = z.object({
   utm_source: z.string().max(120).optional().or(z.literal('')),
   utm_medium: z.string().max(120).optional().or(z.literal('')),
   utm_campaign: z.string().max(120).optional().or(z.literal('')),
-  locale: z.enum(['en', 'nl', 'tr']).optional(),
+  // Derived from the routing config so adding a locale can never again silently
+  // reject that locale's submissions. 'ar' was missing here from the day Arabic
+  // shipped: every Arabic lead was rejected with a 422.
+  locale: z.enum(routing.locales).optional(),
   form_name: z.string().max(60).optional(),
   // honeypot
   website: z.string().max(0).optional(),
@@ -87,13 +91,27 @@ export async function POST(request: NextRequest) {
       .eq('is_active', true)
       .maybeSingle();
 
-    // Fire webhook (best-effort, do not block response)
+    // Fire webhook without blocking the response. A bare `void fetch(...)` is
+    // not safe on serverless: the function can be frozen the moment the response
+    // is sent, so the request may never leave. `after()` keeps the invocation
+    // alive until the callback settles.
     if (redirect?.webhook_url) {
-      void fetch(redirect.webhook_url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ form: formName, submission: inserted }),
-      }).catch((err) => console.error('Webhook error:', err));
+      const webhookUrl = redirect.webhook_url;
+      after(async () => {
+        try {
+          const res = await fetch(webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ form: formName, submission: inserted }),
+            signal: AbortSignal.timeout(10_000),
+          });
+          if (!res.ok) {
+            console.error(`Webhook ${webhookUrl} responded ${res.status}`);
+          }
+        } catch (err) {
+          console.error('Webhook error:', err);
+        }
+      });
     }
 
     return NextResponse.json<ApiResponse>({
