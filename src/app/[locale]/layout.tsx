@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { routing, RTL_LOCALES } from '@/i18n/routing';
@@ -86,7 +86,7 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   const supabase = await createClient();
 
-  const [messages, settings, navRows, { data: serviceRows }] = await Promise.all([
+  const [messages, settings, navRows, { data: serviceRows }, tCommon] = await Promise.all([
     getMessages(),
     getSiteSettings(locale),
     getNavItems('primary', locale),
@@ -96,6 +96,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       .eq('locale', locale)
       .eq('is_active', true)
       .order('order_index', { ascending: true }),
+    getTranslations('Common'),
   ]);
 
   const serviceSubmenu = (serviceRows ?? []).map((s) => ({
@@ -157,7 +158,7 @@ export default async function LocaleLayout({ children, params }: Props) {
         />
         {children}
         <Footer locale={locale} />
-        {whatsapp && <FloatingWhatsApp number={whatsapp} />}
+        {whatsapp && <FloatingWhatsApp number={whatsapp} label={tCommon('whatsappAria')} />}
         <CampaignPopupServer locale={locale} />
       </NextIntlClientProvider>
       {customBody && (

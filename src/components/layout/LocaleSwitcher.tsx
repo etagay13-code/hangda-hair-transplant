@@ -1,6 +1,6 @@
 'use client';
 
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
 import { useTransition } from 'react';
 import { routing } from '@/i18n/routing';
@@ -13,6 +13,7 @@ const LABELS: Record<string, string> = {
 };
 
 export function LocaleSwitcher({ variant = 'inline' }: { variant?: 'inline' | 'block' }) {
+  const t = useTranslations('Navigation');
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -27,7 +28,7 @@ export function LocaleSwitcher({ variant = 'inline' }: { variant?: 'inline' | 'b
 
   if (variant === 'block') {
     return (
-      <div className="flex gap-2" aria-label="Language">
+      <div className="flex gap-2" aria-label={t('language')}>
         {routing.locales.map((l) => (
           <button
             key={l}
@@ -49,7 +50,10 @@ export function LocaleSwitcher({ variant = 'inline' }: { variant?: 'inline' | 'b
   }
 
   return (
-    <div className="inline-flex items-center rounded-full border border-slate-200 bg-white p-1" aria-label="Language">
+    <div
+      className="inline-flex items-center rounded-full border border-slate-200 bg-white p-1"
+      aria-label={t('language')}
+    >
       {routing.locales.map((l) => (
         <button
           key={l}

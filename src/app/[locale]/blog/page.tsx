@@ -12,9 +12,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const seo = await getPageSeo('blog', locale);
+  const [seo, tNav] = await Promise.all([
+    getPageSeo('blog', locale),
+    getTranslations({ locale, namespace: 'Navigation' }),
+  ]);
   return {
-    title: seo?.title || 'Blog',
+    title: seo?.title || tNav('blog'),
     description: seo?.description ?? undefined,
     keywords: seo?.keywords ?? undefined,
   };
@@ -48,7 +51,7 @@ export default async function BlogIndexPage({ params }: Props) {
       <section className="section">
         <div className="container-page">
           {posts.length === 0 ? (
-            <p className="text-center text-slate-500">No posts yet.</p>
+            <p className="text-center text-slate-500">{t('empty')}</p>
           ) : (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {posts.map((p) => (

@@ -2,7 +2,7 @@
 
 import { trackWhatsAppClick } from '@/lib/analytics';
 
-export function FloatingWhatsApp({ number }: { number: string }) {
+export function FloatingWhatsApp({ number, label }: { number: string; label: string }) {
   const clean = number.replace(/[^0-9]/g, '');
   if (!clean) return null;
   return (
@@ -11,7 +11,7 @@ export function FloatingWhatsApp({ number }: { number: string }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick({ source: 'floating' })}
-      aria-label="Chat on WhatsApp"
+      aria-label={label}
       className="fixed bottom-5 right-5 z-50 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-xl ring-4 ring-white transition hover:scale-105"
     >
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">

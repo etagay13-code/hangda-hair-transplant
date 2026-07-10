@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { createClient } from '@/lib/supabase/server';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { blockField, getPageBlock } from '@/lib/page-blocks';
+import { preferLocale } from '@/lib/locale-rows';
 import type { Testimonial } from '@/types';
 
 export async function Testimonials({ locale }: { locale: string }) {
@@ -13,13 +14,12 @@ export async function Testimonials({ locale }: { locale: string }) {
       .or(`locale.eq.${locale},locale.eq.en`)
       .eq('is_active', true)
       .order('is_featured', { ascending: false })
-      .order('created_at', { ascending: false })
-      .limit(8),
+      .order('created_at', { ascending: false }),
     getTranslations('Testimonials'),
     getPageBlock('home', 'testimonials', locale),
   ]);
 
-  const items = (data ?? []) as Testimonial[];
+  const items = preferLocale((data ?? []) as Testimonial[], locale).slice(0, 8);
   const eyebrow = blockField(block?.eyebrow, t('title'));
   const title = blockField(block?.title, t('title'));
   const subtitle = blockField(block?.subtitle, t('subtitle'));
@@ -85,7 +85,7 @@ export async function Testimonials({ locale }: { locale: string }) {
                     {it.technique && <span className="block">{it.technique}</span>}
                     {it.grafts && (
                       <span className="block font-semibold text-[var(--color-primary-darker)]">
-                        {it.grafts.toLocaleString()} grafts
+                        {it.grafts.toLocaleString()} {t('grafts')}
                       </span>
                     )}
                   </p>
@@ -136,7 +136,7 @@ export async function Testimonials({ locale }: { locale: string }) {
                       {it.technique && <span className="block">{it.technique}</span>}
                       {it.grafts && (
                         <span className="block font-semibold text-[var(--color-primary-darker)]">
-                          {it.grafts.toLocaleString()} grafts
+                          {it.grafts.toLocaleString()} {t('grafts')}
                         </span>
                       )}
                     </p>

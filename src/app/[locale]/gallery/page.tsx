@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { Link } from '@/i18n/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { getPageSeo } from '@/lib/settings';
+import { preferLocale } from '@/lib/locale-rows';
 import { PageHero } from '@/components/layout/PageHero';
 import type { GalleryItem } from '@/types';
 
@@ -14,9 +15,12 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const seo = await getPageSeo('gallery', locale);
+  const [seo, tPage] = await Promise.all([
+    getPageSeo('gallery', locale),
+    getTranslations({ locale, namespace: 'Gallery' }),
+  ]);
   return {
-    title: seo?.title || 'Gallery',
+    title: seo?.title || tPage('metaTitle'),
     description: seo?.description ?? undefined,
     keywords: seo?.keywords ?? undefined,
   };
@@ -36,7 +40,7 @@ export default async function GalleryPage({ params, searchParams }: Props) {
     .order('order_index', { ascending: true });
   if (technique) query = query.eq('technique', technique);
   const { data } = await query;
-  const items = (data ?? []) as GalleryItem[];
+  const items = preferLocale((data ?? []) as GalleryItem[], locale);
 
   const techniques = Array.from(
     new Set(items.map((i) => i.technique).filter((t): t is string => !!t))
@@ -66,7 +70,7 @@ export default async function GalleryPage({ params, searchParams }: Props) {
                     : 'border border-slate-200 bg-white text-slate-600 hover:border-[var(--color-primary)]'
                 }`}
               >
-                All
+                {t('filterAll')}
               </Link>
               {techniques.map((tech) => (
                 <Link
@@ -85,7 +89,7 @@ export default async function GalleryPage({ params, searchParams }: Props) {
           )}
 
           {items.length === 0 ? (
-            <p className="text-center text-slate-500">No results yet.</p>
+            <p className="text-center text-slate-500">{t('empty')}</p>
           ) : (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {items.map((item) => (

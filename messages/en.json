@@ -18,7 +18,10 @@
     "freeConsultation": "Free Consultation",
     "whatsapp": "WhatsApp",
     "call": "Call Us",
-    "email": "Email"
+    "email": "Email",
+    "grafts": "grafts",
+    "getDirections": "Get directions",
+    "whatsappAria": "Chat on WhatsApp"
   },
   "Navigation": {
     "home": "Home",
@@ -30,7 +33,13 @@
     "blog": "Blog",
     "faq": "FAQ",
     "contact": "Contact",
-    "consultation": "Free Consultation"
+    "consultation": "Free Consultation",
+    "toggleMenu": "Toggle menu",
+    "menu": "Menu",
+    "allServices": "All services",
+    "primaryNav": "Primary",
+    "mobileNav": "Mobile",
+    "language": "Language"
   },
   "Hero": {
     "badge": "Premium Hair Restoration",
@@ -43,14 +52,27 @@
       "experience": "Years Experience",
       "success": "Success Rate",
       "countries": "Countries Served"
-    }
+    },
+    "successRate": "Success rate",
+    "writtenGuarantee": "Written guarantee",
+    "guaranteeValue": "18 mo.",
+    "resultEyebrow": "Recent result · MyHaar FUE",
+    "resultTitle": "3,400 grafts · 12 months",
+    "imageAlt": "Real MyHaar patient result",
+    "scrollToServices": "Scroll to services",
+    "explore": "Explore"
   },
   "Services": {
     "title": "Our Services",
     "subtitle": "Comprehensive hair restoration solutions tailored to your needs",
     "viewService": "View Service",
     "priceFrom": "From",
-    "duration": "Duration"
+    "duration": "Duration",
+    "sectionLabel": "Service",
+    "anesthesia": "Anesthesia",
+    "anesthesiaLocal": "Local",
+    "allInclusive": "All-inclusive package with hotel, transfers, and lifetime follow-up",
+    "getQuote": "Get a quote"
   },
   "WhyUs": {
     "title": "Why Choose MyHaar",
@@ -75,7 +97,10 @@
     "step3Title": "Procedure Day",
     "step3Desc": "Comfortable, professional treatment",
     "step4Title": "Recovery & Results",
-    "step4Desc": "Ongoing support as your new hair grows"
+    "step4Desc": "Ongoing support as your new hair grows",
+    "eyebrow": "A clear path",
+    "heading": "Four steps from consultation to confidence",
+    "imageAlt": "Patient consultation at MyHaar"
   },
   "Gallery": {
     "title": "Before & After",
@@ -83,13 +108,17 @@
     "before": "Before",
     "after": "After",
     "grafts": "Grafts",
-    "monthsAfter": "Months After"
+    "monthsAfter": "Months After",
+    "filterAll": "All",
+    "empty": "No results yet.",
+    "metaTitle": "Gallery"
   },
   "Testimonials": {
     "title": "Patient Stories",
     "subtitle": "Hear from people who transformed their lives with us",
     "rating": "Rating",
-    "verified": "Verified Patient"
+    "verified": "Verified Patient",
+    "grafts": "grafts"
   },
   "Team": {
     "title": "Meet Our Team",
@@ -118,7 +147,9 @@
     "subtitle": "Insights, tips, and stories about hair restoration",
     "readingTime": "min read",
     "publishedOn": "Published on",
-    "by": "by"
+    "by": "by",
+    "empty": "No posts yet.",
+    "noContent": "No content."
   },
   "FAQ": {
     "title": "Frequently Asked Questions",
@@ -135,7 +166,15 @@
     "addressLabel": "Address",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
-    "hoursLabel": "Working Hours"
+    "hoursLabel": "Working Hours",
+    "formTitle": "Request your free consultation",
+    "formSubtitle": "Send us a few details and a couple of photos. A medical coordinator will reply within 24 hours with a surgeon-led assessment and a written quote.",
+    "travelEyebrow": "Travel & logistics",
+    "travelTitle": "Planning your trip",
+    "replyWithinLabel": "Reply within",
+    "replyWithinValue": "24 hours",
+    "languagesLabel": "Languages spoken",
+    "freeConsultationLabel": "Free consultation"
   },
   "ContactForm": {
     "name": "Full Name",
@@ -165,7 +204,24 @@
     "formTitle": "Request your free consultation",
     "formSubtitle": "A medical coordinator replies within 24 hours with a surgeon-led assessment, a custom plan, and a written quote.",
     "talkNow": "Talk to us right now",
-    "whatsappFastest": "WhatsApp · fastest"
+    "whatsappFastest": "WhatsApp · fastest",
+    "selectStage": "— Select stage —",
+    "norwood1": "Norwood 1 — Minimal recession",
+    "norwood2": "Norwood 2 — Slight temple recession",
+    "norwood3": "Norwood 3 — Receded temples",
+    "norwood4": "Norwood 4 — Visible thinning crown",
+    "norwood5": "Norwood 5 — Advanced loss",
+    "norwood6": "Norwood 6 — Bridge gone",
+    "norwood7": "Norwood 7 — Horseshoe pattern",
+    "femaleDiffuse": "Female-pattern diffuse loss",
+    "notSure": "Not sure — please advise",
+    "prefWhatsapp": "WhatsApp",
+    "prefPhone": "Phone",
+    "prefEmail": "Email",
+    "ok": "OK",
+    "required": "Required",
+    "invalidEmail": "Invalid email",
+    "acceptToContinue": "Please accept to continue"
   },
   "Footer": {
     "tagline": "Premium hair restoration trusted worldwide",
@@ -213,7 +269,8 @@
       { "icon": "globe", "title": "Multilingual care", "desc": "Nederlands · English · Türkçe · Deutsch · العربية — coordinator with you throughout." },
       { "icon": "shield-check", "title": "18-month written guarantee", "desc": "If transplanted follicles do not yield, we re-implant at no surgical cost." },
       { "icon": "calendar-check", "title": "Lifetime follow-up", "desc": "Scheduled at 3, 6, 12 and 18 months — and reachable for life after." }
-    ]
+    ],
+    "imageAlt": "MyHaar clinic in Den Haag"
   },
   "Recovery": {
     "eyebrow": "Recovery",
@@ -228,7 +285,8 @@
       { "when": "Month 3–6", "title": "Regrowth begins", "desc": "New growth pushes through and starts to thicken and darken over the following months." },
       { "when": "Month 6–12", "title": "Dramatic change", "desc": "Most of the visible transformation. Density and coverage continue to improve every month." },
       { "when": "Month 12–18", "title": "Final result", "desc": "Final density and texture are assessed. 18-month written growth guarantee covers this period." }
-    ]
+    ],
+    "imageAlt": "MyHaar follow-up care"
   },
   "Departments": {
     "eyebrow": "Specialty Departments",
@@ -285,6 +343,12 @@
       "description": "Non-surgical regenerative therapy using your own platelet-rich plasma — stimulates dormant follicles, slows active loss, accelerates post-transplant healing. 45-minute sessions, zero downtime.",
       "featureTitle": "Drawn from your own blood",
       "featureSub": "No drugs · no synthetic growth factors"
+    },
+    "unit": {
+      "hrs": "hrs",
+      "days": "days",
+      "min": "min",
+      "plus": "+"
     }
   },
   "QuoteQuiz": {
@@ -336,7 +400,31 @@
     "successTitle": "Your plan is on its way",
     "successBody": "Thank you. Our surgical team will review your case and share a personalised plan and quote within 24 hours. WhatsApp is the fastest channel if you'd like a quicker reply.",
     "successWhatsapp": "Fast-track on WhatsApp",
-    "errorMessage": "Something went wrong. Please reach us directly at info@myhaar.com."
+    "errorMessage": "Something went wrong. Please reach us directly at info@myhaar.com.",
+    "countries": {
+      "netherlands": "Netherlands",
+      "belgium": "Belgium",
+      "germany": "Germany",
+      "france": "France",
+      "unitedKingdom": "United Kingdom",
+      "sweden": "Sweden",
+      "norway": "Norway",
+      "denmark": "Denmark",
+      "finland": "Finland",
+      "spain": "Spain",
+      "italy": "Italy",
+      "austria": "Austria",
+      "switzerland": "Switzerland",
+      "ireland": "Ireland",
+      "luxembourg": "Luxembourg",
+      "portugal": "Portugal",
+      "unitedStates": "United States",
+      "canada": "Canada",
+      "uae": "UAE",
+      "saudiArabia": "Saudi Arabia",
+      "turkiye": "Türkiye",
+      "other": "Other"
+    }
   },
   "Popup": {
     "lineOne": "THE BEST TIME FOR",
@@ -357,6 +445,142 @@
       "guarantee": "18-Month Written Guarantee"
     },
     "close": "Close"
+  },
+  "Techniques": {
+    "eyebrow": "Compare techniques",
+    "title": "Three techniques. One standard of care.",
+    "subtitle": "Choose the approach that fits your hair-loss pattern, donor capacity, and lifestyle. Every package includes the procedure, all medications, the PRP support session, and lifetime follow-up at our Den Haag clinic.",
+    "mostPopular": "Most popular",
+    "bestFor": "Best for",
+    "duration": "Duration",
+    "anesthesia": "Anesthesia",
+    "maxGrafts": "Max grafts / session",
+    "quoteLabel": "Quote",
+    "quoteValue": "Personalised after free consultation",
+    "learnMore": "Learn more",
+    "values": {
+      "h6to8": "6–8 h",
+      "h7to9": "7–9 h",
+      "upTo5500": "Up to 5,500",
+      "upTo3500": "Up to 3,500",
+      "local": "Local"
+    },
+    "items": {
+      "sapphireFue": {
+        "name": "Sapphire FUE",
+        "summary": "Modern FUE with sapphire-tipped blades for smaller incisions and higher density.",
+        "bestFor": "Most patients · Large sessions · Beard & body donor work"
+      },
+      "dhi": {
+        "name": "DHI",
+        "summary": "Direct implantation with Choi pens. Highest precision; ideal for hairlines and no-shave women.",
+        "bestFor": "Front hairline · No-shave women · Eyebrows"
+      },
+      "myhaarFue": {
+        "name": "MyHaar FUE",
+        "summary": "Our flagship combined protocol: Sapphire FUE body + DHI front-row finish for maximum naturalness.",
+        "bestFor": "Norwood IV–V · Age 40+ · Premium results"
+      }
+    }
+  },
+  "TrustBadges": {
+    "accreditation": "Accreditation",
+    "guarantee": "Guarantee",
+    "patients": "Patients",
+    "countries": "Countries"
+  },
+  "AboutPage": {
+    "metaTitle": "About",
+    "imageAlt": "MyHaar Clinic in Den Haag",
+    "stats": {
+      "patients": "Patients",
+      "countries": "Countries",
+      "years": "Years",
+      "successRate": "Success rate"
+    },
+    "milestonesEyebrow": "Milestones",
+    "milestonesTitle": "Two decades of hair restoration",
+    "timeline": [
+      { "year": "2006", "event": "Foundation. The first MyHaar clinic opens in Den Haag." },
+      { "year": "2011", "event": "Adoption of the FUE technique. Strip surgery is fully discontinued." },
+      { "year": "2014", "event": "5,000th patient served across the Netherlands and Europe." },
+      { "year": "2018", "event": "Sapphire FUE and DHI integrated as standard offerings." },
+      { "year": "2020", "event": "IGJ registration confirmed. ISHRS membership granted." },
+      { "year": "2023", "event": "MyHaar FUE combined protocol launched (Sapphire body + DHI front)." },
+      { "year": "2025", "event": "15,000th patient. Patients served from over 60 countries via the Den Haag clinic." }
+    ],
+    "standardsEyebrow": "Standards",
+    "standardsTitle": "Accreditations & memberships",
+    "certifications": [
+      { "name": "IGJ", "desc": "Registered with the Inspectie Gezondheidszorg en Jeugd (Dutch Health & Youth Inspectorate)." },
+      { "name": "BIG", "desc": "Surgeons hold an active BIG-registration (Wet op de Beroepen in de Individuele Gezondheidszorg)." },
+      { "name": "ISHRS", "desc": "International Society of Hair Restoration Surgery — surgeon member." },
+      { "name": "ISO 9001:2015", "desc": "Quality management system certification." }
+    ],
+    "technologyEyebrow": "Technology",
+    "technologyTitle": "Equipment we use, every case",
+    "technologySubtitle": "Quality comes from the team, but technology amplifies it. These are the instruments behind every MyHaar procedure.",
+    "equipment": [
+      { "name": "Sapphire crystal blades", "desc": "Pre-cut sapphire tips in five sizes for channel opening at the exact diameter of your follicular units." },
+      { "name": "Choi implanter pens", "desc": "Korean precision pens in three diameters for DHI implantation at the angle and depth of natural growth." },
+      { "name": "Magnification microscopes", "desc": "Each graft is examined under high-magnification microscopes before implantation." },
+      { "name": "Temperature-controlled holding", "desc": "Graft-holding solution kept at optimal temperature to maximise follicle survival." }
+    ],
+    "resultsEyebrow": "Real outcomes",
+    "resultsTitle": "A few recent results",
+    "resultAlt": "Result"
+  },
+  "ServicesPage": {
+    "metaTitle": "Services",
+    "eyebrow": "The MyHaar treatment menu",
+    "title": "Six surgeon-led procedures, one transparent standard of care",
+    "intro": "Every treatment below is performed personally by our lead surgical team in Den Haag. From full hairline reconstruction to a delicate eyebrow restoration, the same philosophy applies: design first, density without compromise, and follow-up that lasts well beyond the day of surgery.",
+    "empty": "No services available.",
+    "freeConsultation": "Free consultation",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Frequently asked questions",
+    "faqSubtitle": "A quick browse of the questions our coordinators answer most often. Anything missing? Reach us via WhatsApp or the contact form."
+  },
+  "ServiceDetail": {
+    "candidateYes": [
+      "Stable hair-loss pattern (Norwood 2–6 or female-pattern)",
+      "Sufficient donor density at the back and sides",
+      "Realistic expectations about coverage and timeline",
+      "Good general health (medical clearance during pre-op blood tests)"
+    ],
+    "candidateNo": [
+      "Active autoimmune hair-loss (untreated alopecia areata)",
+      "Uncontrolled diabetes or bleeding disorder",
+      "Severe donor depletion from previous strip surgery",
+      "Body dysmorphia or unrealistic expectations"
+    ],
+    "included": [
+      "Free surgeon consultation and hairline design",
+      "Pre-operative blood tests",
+      "The full procedure with sapphire / Choi instruments",
+      "PRP support session same day",
+      "All post-op medications and kit",
+      "First clinical wash + written recovery briefing",
+      "Multilingual care: Nederlands · English · Türkçe · Deutsch",
+      "Follow-ups at 3, 6, 12, and 18 months",
+      "18-month written growth guarantee"
+    ],
+    "whoForEyebrow": "Are you a candidate?",
+    "whoForTitle": "Who this procedure is for",
+    "whoForSubtitle": "We turn down patients when the procedure is not right for them. Honesty over volume is part of our standard of care.",
+    "guarantee": "Guarantee",
+    "guaranteeValue": "18 mo.",
+    "includedTitle": "What is included",
+    "goodFit": "Likely a good fit",
+    "declineOrRefer": "We may decline or refer",
+    "resultsEyebrow": "Real results",
+    "resultsTitle": "Recent outcomes",
+    "resultAlt": "Result",
+    "monthsPostOp": "{months} months post-op",
+    "voicesEyebrow": "Patient voices",
+    "voicesTitle": "What our patients say",
+    "faqEyebrow": "FAQ",
+    "faqTitle": "Common questions"
   },
   "Admin": {
     "dashboard": "Dashboard",

@@ -8,7 +8,7 @@ import { ContactForm } from './ContactForm';
 
 export async function ContactSection({ locale }: { locale: string }) {
   const supabase = await createClient();
-  const [{ data: servicesData }, settings, t, block] = await Promise.all([
+  const [{ data: servicesData }, settings, t, tCommon, block] = await Promise.all([
     supabase
       .from('services')
       .select('slug,title')
@@ -17,6 +17,7 @@ export async function ContactSection({ locale }: { locale: string }) {
       .order('order_index', { ascending: true }),
     getSiteSettings(locale),
     getTranslations('Contact'),
+    getTranslations('Common'),
     getPageBlock('home', 'contact', locale),
   ]);
 
@@ -29,6 +30,7 @@ export async function ContactSection({ locale }: { locale: string }) {
     title: s.title,
   }));
 
+  const brand = getSetting(settings, 'site_name', 'MyHaar');
   const phone = getSetting(settings, 'contact_phone');
   const whatsapp = getSetting(settings, 'contact_whatsapp');
   const email = getSetting(settings, 'contact_email');
@@ -55,7 +57,11 @@ export async function ContactSection({ locale }: { locale: string }) {
 
             {mapQuery && (
               <div className="mt-8">
-                <GoogleMap query={mapQuery} title={`MyHaar Clinic — ${address}`} />
+                <GoogleMap
+                  query={mapQuery}
+                  title={`${brand} — ${address}`}
+                  directionsLabel={tCommon('getDirections')}
+                />
               </div>
             )}
 
@@ -82,11 +88,9 @@ export async function ContactSection({ locale }: { locale: string }) {
           <div className="lg:col-span-7">
             <div className="h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <h3 className="text-xl font-semibold text-[var(--color-primary-darker)]">
-                Request your free consultation
+                {t('formTitle')}
               </h3>
-              <p className="mt-2 text-sm text-slate-600">
-                Send us a few details and a couple of photos. A medical coordinator will reply within 24 hours with a surgeon-led assessment and a written quote.
-              </p>
+              <p className="mt-2 text-sm text-slate-600">{t('formSubtitle')}</p>
               <div className="mt-6">
                 <ContactForm services={services} />
               </div>

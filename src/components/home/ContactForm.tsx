@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslations, useLocale } from 'next-intl';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -13,44 +13,49 @@ interface ServiceOption {
   title: string;
 }
 
-const NORWOOD_OPTIONS = [
-  { value: '', label: '— Select stage —' },
-  { value: 'norwood-1', label: 'Norwood 1 — Minimal recession' },
-  { value: 'norwood-2', label: 'Norwood 2 — Slight temple recession' },
-  { value: 'norwood-3', label: 'Norwood 3 — Receded temples' },
-  { value: 'norwood-4', label: 'Norwood 4 — Visible thinning crown' },
-  { value: 'norwood-5', label: 'Norwood 5 — Advanced loss' },
-  { value: 'norwood-6', label: 'Norwood 6 — Bridge gone' },
-  { value: 'norwood-7', label: 'Norwood 7 — Horseshoe pattern' },
-  { value: 'female-pattern', label: 'Female-pattern diffuse loss' },
-  { value: 'not-sure', label: 'Not sure — please advise' },
+// `value` is what gets stored; only the label is translated.
+const NORWOOD_KEYS = [
+  { value: '', key: 'selectStage' },
+  { value: 'norwood-1', key: 'norwood1' },
+  { value: 'norwood-2', key: 'norwood2' },
+  { value: 'norwood-3', key: 'norwood3' },
+  { value: 'norwood-4', key: 'norwood4' },
+  { value: 'norwood-5', key: 'norwood5' },
+  { value: 'norwood-6', key: 'norwood6' },
+  { value: 'norwood-7', key: 'norwood7' },
+  { value: 'female-pattern', key: 'femaleDiffuse' },
+  { value: 'not-sure', key: 'notSure' },
 ];
 
-const CONTACT_PREF: { value: string; label: string; Icon: LucideIcon }[] = [
-  { value: 'whatsapp', label: 'WhatsApp', Icon: MessageCircle },
-  { value: 'phone', label: 'Phone', Icon: Phone },
-  { value: 'email', label: 'Email', Icon: Mail },
+const CONTACT_PREF: { value: string; key: string; Icon: LucideIcon }[] = [
+  { value: 'whatsapp', key: 'prefWhatsapp', Icon: MessageCircle },
+  { value: 'phone', key: 'prefPhone', Icon: Phone },
+  { value: 'email', key: 'prefEmail', Icon: Mail },
 ];
 
-const formSchema = z.object({
-  name: z.string().min(2, 'Required'),
-  email: z.string().email('Invalid email').optional().or(z.literal('')),
-  phone: z.string().min(4, 'Required').max(40),
-  country: z.string().max(80).optional().or(z.literal('')),
-  service_interest: z.string().max(120).optional().or(z.literal('')),
-  hair_loss_type: z.string().max(80).optional().or(z.literal('')),
-  preferred_contact: z.string().max(20).optional().or(z.literal('')),
-  message: z.string().max(4000).optional().or(z.literal('')),
-  consent: z.boolean().refine((v) => v === true, 'Please accept to continue'),
-  website: z.string().max(0).optional(), // honeypot
-});
+type Translate = (key: string) => string;
 
-type FormValues = z.infer<typeof formSchema>;
+const buildSchema = (t: Translate) =>
+  z.object({
+    name: z.string().min(2, t('required')),
+    email: z.string().email(t('invalidEmail')).optional().or(z.literal('')),
+    phone: z.string().min(4, t('required')).max(40),
+    country: z.string().max(80).optional().or(z.literal('')),
+    service_interest: z.string().max(120).optional().or(z.literal('')),
+    hair_loss_type: z.string().max(80).optional().or(z.literal('')),
+    preferred_contact: z.string().max(20).optional().or(z.literal('')),
+    message: z.string().max(4000).optional().or(z.literal('')),
+    consent: z.boolean().refine((v) => v === true, t('acceptToContinue')),
+    website: z.string().max(0).optional(), // honeypot
+  });
+
+type FormValues = z.infer<ReturnType<typeof buildSchema>>;
 
 export function ContactForm({ services }: { services: ServiceOption[] }) {
   const t = useTranslations('ContactForm');
   const locale = useLocale();
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const formSchema = useMemo(() => buildSchema(t), [t]);
 
   const {
     register,
@@ -106,7 +111,7 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
           onClick={() => setStatus('idle')}
           className="btn-outline mt-6"
         >
-          OK
+          {t('ok')}
         </button>
       </div>
     );
@@ -182,7 +187,7 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
                   {...register('preferred_contact')}
                 />
                 <opt.Icon size={16} strokeWidth={1.8} className="text-[var(--color-primary-darker)]" />
-                <span className="font-medium text-[var(--color-primary-darker)]">{opt.label}</span>
+                <span className="font-medium text-[var(--color-primary-darker)]">{t(opt.key)}</span>
               </label>
             ))}
           </div>
@@ -210,9 +215,9 @@ export function ContactForm({ services }: { services: ServiceOption[] }) {
           </Field>
           <Field label={t('hairLossType')} error={errors.hair_loss_type?.message}>
             <select className="input-field" {...register('hair_loss_type')}>
-              {NORWOOD_OPTIONS.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
+              {NORWOOD_KEYS.map((opt) => (
+                <option key={opt.key} value={opt.value}>
+                  {t(opt.key)}
                 </option>
               ))}
             </select>

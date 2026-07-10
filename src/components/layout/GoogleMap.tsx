@@ -2,7 +2,8 @@ import { Navigation } from 'lucide-react';
 
 interface Props {
   query: string;
-  title?: string;
+  title: string;
+  directionsLabel: string;
   className?: string;
   zoom?: number;
 }
@@ -12,12 +13,7 @@ interface Props {
  * (no API key required). The `query` is anything Google Maps would search
  * — an address, place name, or "lat,lng" pin.
  */
-export function GoogleMap({
-  query,
-  title = 'MyHaar Clinic location',
-  className = '',
-  zoom = 16,
-}: Props) {
+export function GoogleMap({ query, title, directionsLabel, className = '', zoom = 16 }: Props) {
   const trimmed = query.trim();
   if (!trimmed) return null;
   const src = `https://maps.google.com/maps?q=${encodeURIComponent(trimmed)}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
@@ -44,7 +40,7 @@ export function GoogleMap({
         className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-[var(--color-primary-darker)] shadow-md ring-1 ring-slate-200 backdrop-blur transition hover:bg-white"
       >
         <Navigation size={14} strokeWidth={2} />
-        <span>Get directions</span>
+        <span>{directionsLabel}</span>
       </a>
     </div>
   );
